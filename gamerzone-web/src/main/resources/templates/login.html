@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Iniciar sesión')}"></head>
+<body>
+<header th:replace="~{fragments :: header}"></header>
+
+<main class="centrado">
+    <section class="card form-card">
+        <h1>Iniciar sesión</h1>
+
+        <div class="alerta error" th:if="${param.error}">Usuario o contraseña incorrectos.</div>
+        <div class="alerta error" th:if="${param.bloqueado}">Demasiados intentos fallidos. Espera 2 minutos y vuelve a intentar.</div>
+        <div class="alerta error" th:if="${param.api}">El servicio no está disponible. Intenta en unos minutos.</div>
+        <div class="alerta error" th:if="${param.expirada}">Tu sesión expiró. Vuelve a iniciar sesión.</div>
+        <div class="alerta ok" th:if="${param.logout}">Cerraste sesión correctamente.</div>
+        <div class="alerta ok" th:if="${registrado}">
+            Cuenta creada. Ya puedes entrar como <strong th:text="${registrado}">usuario</strong>.
+        </div>
+
+        <form th:action="@{/login}" method="post">
+            <label for="username">Usuario</label>
+            <input type="text" id="username" name="username" autocomplete="username" required autofocus>
+
+            <label for="password">Contraseña</label>
+            <input type="password" id="password" name="password" autocomplete="current-password" required>
+
+            <button type="submit" class="btn btn-block">Entrar</button>
+        </form>
+
+        <p class="muted">¿No tienes cuenta? <a th:href="@{/registro}">Regístrate aquí</a></p>
+    </section>
+</main>
+
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

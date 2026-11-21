@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Registro')}"></head>
+<body>
+<header th:replace="~{fragments :: header}"></header>
+
+<main class="centrado">
+    <section class="card form-card">
+        <h1>Crea tu cuenta</h1>
+        <p class="muted">Regístrate para ver el detalle de los eventos y armar tu perfil gamer.</p>
+
+        <form th:action="@{/registro}" th:object="${registro}" method="post" novalidate>
+            <div class="alerta error" th:if="${#fields.hasGlobalErrors()}">
+                <p th:each="err : ${#fields.globalErrors()}" th:text="${err}"></p>
+            </div>
+            <label for="nombre">Nombre</label>
+            <input type="text" th:field="*{nombre}" maxlength="60" required>
+            <p class="error-campo" th:if="${#fields.hasErrors('nombre')}" th:errors="*{nombre}"></p>
+
+            <label for="username">Nombre de usuario</label>
+            <input type="text" th:field="*{username}" maxlength="20" required>
+            <p class="error-campo" th:if="${#fields.hasErrors('username')}" th:errors="*{username}"></p>
+
+            <label for="email">Correo electrónico</label>
+            <input type="email" th:field="*{email}" required>
+            <p class="error-campo" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></p>
+
+            <label for="password">Contraseña</label>
+            <input type="password" th:field="*{password}" autocomplete="new-password" required>
+            <p class="ayuda">Mínimo 8 caracteres, con al menos una letra y un número.</p>
+            <p class="error-campo" th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></p>
+
+            <label for="confirmarPassword">Repite la contraseña</label>
+            <input type="password" th:field="*{confirmarPassword}" autocomplete="new-password" required>
+            <p class="error-campo" th:if="${#fields.hasErrors('confirmarPassword')}" th:errors="*{confirmarPassword}"></p>
+
+            <button type="submit" class="btn btn-block">Registrarme</button>
+        </form>
+
+        <p class="muted">¿Ya tienes cuenta? <a th:href="@{/login}">Inicia sesión</a></p>
+    </section>
+</main>
+
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

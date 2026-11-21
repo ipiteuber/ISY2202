@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments :: head('Buscar eventos')}"></head>
+<body>
+<header th:replace="~{fragments :: header}"></header>
+
+<main>
+    <section class="seccion">
+        <h1>Buscar eventos</h1>
+        <div class="alerta ok" th:if="${mensaje}" th:text="${mensaje}">Mensaje</div>
+
+        <form class="filtros card" th:action="@{/buscar}" method="get">
+            <div class="filtro-nombre">
+                <label for="nombre">Nombre del evento</label>
+                <input type="text" id="nombre" name="nombre" maxlength="100" th:value="${f.nombre}"
+                       placeholder="Ej: Copa, LAN, Retro">
+            </div>
+            <div>
+                <label for="videojuego">Videojuego</label>
+                <select id="videojuego" name="videojuego">
+                    <option value="">Todos</option>
+                    <option th:each="o : ${opciones.videojuegos()}" th:value="${o}" th:text="${o}"
+                            th:selected="${o == f.videojuego}"></option>
+                </select>
+            </div>
+            <div>
+                <label for="categoria">Tipo o categoría</label>
+                <select id="categoria" name="categoria">
+                    <option value="">Todas</option>
+                    <option th:each="o : ${opciones.categorias()}" th:value="${o}" th:text="${o}"
+                            th:selected="${o == f.categoria}"></option>
+                </select>
+            </div>
+            <div>
+                <label for="pais">País</label>
+                <select id="pais" name="pais">
+                    <option value="">Todos</option>
+                    <option th:each="o : ${opciones.paises()}" th:value="${o}" th:text="${o}"
+                            th:selected="${o == f.pais}"></option>
+                </select>
+            </div>
+            <div>
+                <label for="ciudad">Ciudad</label>
+                <select id="ciudad" name="ciudad">
+                    <option value="">Todas</option>
+                    <option th:each="o : ${opciones.ciudades()}" th:value="${o}" th:text="${o}"
+                            th:selected="${o == f.ciudad}"></option>
+                </select>
+            </div>
+            <div>
+                <label for="desde">Desde la fecha</label>
+                <input type="date" id="desde" name="desde" th:value="${f.desde}">
+            </div>
+            <div>
+                <label for="modalidad">Modalidad</label>
+                <select id="modalidad" name="modalidad">
+                    <option value="">Todas</option>
+                    <option value="PRESENCIAL" th:selected="${f.modalidad == 'PRESENCIAL'}">Presencial</option>
+                    <option value="ONLINE" th:selected="${f.modalidad == 'ONLINE'}">Online</option>
+                </select>
+            </div>
+            <div class="filtros-acciones">
+                <button type="submit" class="btn">Filtrar</button>
+                <a th:href="@{/buscar}" class="btn btn-outline">Limpiar</a>
+            </div>
+        </form>
+
+        <p class="muted" th:text="${#lists.size(eventos)} + ' evento(s) encontrado(s)'">0 eventos</p>
+
+        <div class="grid">
+            <th:block th:each="evento : ${eventos}"><article th:replace="~{fragments :: tarjeta(${evento})}"></article></th:block>
+        </div>
+
+        <p class="aviso" th:if="${#lists.isEmpty(eventos)}">
+            No hay eventos con esos filtros. Prueba con otra fecha, ciudad o modalidad.
+        </p>
+        <p class="aviso" sec:authorize="!isAuthenticated()" th:unless="${#lists.isEmpty(eventos)}">
+            Para ver el detalle completo de un evento necesitas <a th:href="@{/login}">iniciar sesión</a>.
+        </p>
+    </section>
+</main>
+
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

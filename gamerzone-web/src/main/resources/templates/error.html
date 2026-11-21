@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Error')}"></head>
+<body>
+<header th:replace="~{fragments :: header}"></header>
+
+<main class="centrado">
+    <section class="card form-card">
+        <h1 th:text="${status == 404} ? 'Página no encontrada' : (${status == 403} ? 'No tienes permiso para ver esta página' : 'Algo salió mal')">Error</h1>
+        <p th:if="${mensaje}" th:text="${mensaje}">Detalle</p>
+        <p th:if="${mensaje == null and status == 413}">El archivo es muy grande. Las fotos pueden pesar hasta 2 MB y los videos hasta 20 MB.</p>
+        <p class="muted" th:text="'Código ' + ${status}">Código</p>
+        <a class="btn" th:href="@{/home}">Volver al inicio</a>
+    </section>
+</main>
+
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>
