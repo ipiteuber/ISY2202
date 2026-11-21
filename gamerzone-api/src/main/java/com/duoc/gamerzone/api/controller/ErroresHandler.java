@@ -82,7 +82,7 @@ public class ErroresHandler {
     @ExceptionHandler(MaxUploadSizeExceededException.class)
     public ResponseEntity<ErrorResponse> archivoGrande() {
         return ResponseEntity.status(HttpStatus.PAYLOAD_TOO_LARGE)
-                .body(new ErrorResponse(413, "Las fotos pueden pesar hasta 2 MB y los videos hasta 20 MB"));
+                .body(new ErrorResponse(413, "Las fotos pueden pesar hasta 2 MB y los videos hasta 7 MB"));
     }
 
     @ExceptionHandler(Exception.class)

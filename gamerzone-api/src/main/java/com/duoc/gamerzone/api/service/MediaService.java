@@ -24,7 +24,7 @@ import java.util.Optional;
 public class MediaService {
 
     public static final int MAX_FOTO = 2 * 1024 * 1024;
-    public static final int MAX_VIDEO = 20 * 1024 * 1024;
+    public static final int MAX_VIDEO = 7 * 1024 * 1024;
     public static final int MAX_POR_EVENTO = 10;
 
     private final MediaRepository mediaRepository;
@@ -57,7 +57,7 @@ public class MediaService {
                 HttpStatus.UNSUPPORTED_MEDIA_TYPE, "Solo se permiten fotos JPG o PNG y videos MP4 o WebM"));
         int maximo = formato.tipo() == TipoMedia.FOTO ? MAX_FOTO : MAX_VIDEO;
         if (datos.length > maximo) {
-            throw new ResponseStatusException(HttpStatus.PAYLOAD_TOO_LARGE, "Las fotos pueden pesar hasta 2 MB y los videos hasta 20 MB");
+            throw new ResponseStatusException(HttpStatus.PAYLOAD_TOO_LARGE, "Las fotos pueden pesar hasta 2 MB y los videos hasta 7 MB");
         }
 
         Usuario usuario = usuarioRepository.findByUsername(username)
