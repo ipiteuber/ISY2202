@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org"
       xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
-<head th:replace="~{fragments :: head('Publicar evento')}"></head>
+<head th:replace="~{fragments :: head('Publicar evento')}"><title>Publicar evento | GamerZone Eventos</title></head>
 <body>
 <header th:replace="~{fragments :: header}"></header>
 
@@ -17,76 +17,76 @@
             <div class="form-grid">
                 <div>
                     <label for="nombre">Nombre</label>
-                    <input type="text" th:field="*{nombre}" maxlength="100">
+                    <input id="nombre" type="text" th:field="*{nombre}" maxlength="100">
                     <p class="error-campo" th:errors="*{nombre}"></p>
                 </div>
                 <div>
                     <label for="videojuego">Videojuego</label>
-                    <input type="text" th:field="*{videojuego}" maxlength="60">
+                    <input id="videojuego" type="text" th:field="*{videojuego}" maxlength="60">
                     <p class="error-campo" th:errors="*{videojuego}"></p>
                 </div>
                 <div>
                     <label for="categoria">Categoría</label>
-                    <input type="text" th:field="*{categoria}" maxlength="30" placeholder="Torneo, Convención...">
+                    <input id="categoria" type="text" th:field="*{categoria}" maxlength="30" placeholder="Torneo, Convención...">
                     <p class="error-campo" th:errors="*{categoria}"></p>
                 </div>
                 <div>
                     <label for="modalidad">Modalidad</label>
-                    <select th:field="*{modalidad}">
+                    <select id="modalidad" th:field="*{modalidad}">
                         <option value="PRESENCIAL">Presencial</option>
                         <option value="ONLINE">Online</option>
                     </select>
                 </div>
                 <div>
                     <label for="pais">País</label>
-                    <input type="text" th:field="*{pais}" maxlength="50">
+                    <input id="pais" type="text" th:field="*{pais}" maxlength="50">
                     <p class="error-campo" th:errors="*{pais}"></p>
                 </div>
                 <div>
                     <label for="ciudad">Ciudad</label>
-                    <input type="text" th:field="*{ciudad}" maxlength="60">
+                    <input id="ciudad" type="text" th:field="*{ciudad}" maxlength="60">
                     <p class="error-campo" th:errors="*{ciudad}"></p>
                 </div>
                 <div>
                     <label for="direccion">Dirección (presencial)</label>
-                    <input type="text" th:field="*{direccion}" maxlength="150">
+                    <input id="direccion" type="text" th:field="*{direccion}" maxlength="150">
                 </div>
                 <div>
                     <label for="enlaceAcceso">Enlace de acceso (online)</label>
-                    <input type="url" th:field="*{enlaceAcceso}" maxlength="255" placeholder="https://...">
+                    <input id="enlaceAcceso" type="url" th:field="*{enlaceAcceso}" maxlength="255" placeholder="https://...">
                     <p class="error-campo" th:errors="*{enlaceAcceso}"></p>
                 </div>
                 <div>
                     <label for="fechaHora">Fecha y hora</label>
-                    <input type="datetime-local" th:field="*{fechaHora}">
+                    <input id="fechaHora" type="datetime-local" th:field="*{fechaHora}">
                     <p class="error-campo" th:errors="*{fechaHora}"></p>
                 </div>
                 <div>
                     <label for="organizador">Organizador</label>
-                    <input type="text" th:field="*{organizador}" maxlength="100">
+                    <input id="organizador" type="text" th:field="*{organizador}" maxlength="100">
                     <p class="error-campo" th:errors="*{organizador}"></p>
                 </div>
                 <div>
                     <label for="cupos">Cupos</label>
-                    <input type="number" th:field="*{cupos}" min="0">
+                    <input id="cupos" type="number" th:field="*{cupos}" min="0">
                     <p class="error-campo" th:errors="*{cupos}"></p>
                 </div>
             </div>
 
             <label for="descripcion">Descripción</label>
-            <textarea th:field="*{descripcion}" rows="3" maxlength="2000"></textarea>
+            <textarea id="descripcion" th:field="*{descripcion}" rows="3" maxlength="2000"></textarea>
             <p class="error-campo" th:errors="*{descripcion}"></p>
 
             <label for="requisitos">Requisitos de participación</label>
-            <textarea th:field="*{requisitos}" rows="2" maxlength="1000"></textarea>
+            <textarea id="requisitos" th:field="*{requisitos}" rows="2" maxlength="1000"></textarea>
             <p class="error-campo" th:errors="*{requisitos}"></p>
 
             <label for="inscripcion">Información de inscripción</label>
-            <textarea th:field="*{inscripcion}" rows="2" maxlength="1000"></textarea>
+            <textarea id="inscripcion" th:field="*{inscripcion}" rows="2" maxlength="1000"></textarea>
             <p class="error-campo" th:errors="*{inscripcion}"></p>
 
             <label for="fotos">Fotografías</label>
-            <textarea th:field="*{fotos}" rows="2" placeholder="Un nombre de imagen por línea, ej: copa-lol-1.svg"></textarea>
+            <textarea id="fotos" th:field="*{fotos}" rows="2" placeholder="Un nombre de imagen por línea, ej: copa-lol-1.svg"></textarea>
             <p class="ayuda">Solo se aceptan imágenes que ya están en el sitio (carpeta img/eventos).</p>
 
             <label class="check-inline" sec:authorize="hasRole('ADMIN')"><input type="checkbox" th:field="*{destacado}"> Marcar como destacado</label>

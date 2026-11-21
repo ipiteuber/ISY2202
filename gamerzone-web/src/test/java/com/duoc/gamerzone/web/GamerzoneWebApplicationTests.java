@@ -230,6 +230,133 @@ class GamerzoneWebApplicationTests {
         mvc.perform(get("/media/7")).andExpect(redirectedUrl("/login"));
     }
 
+
+    @Test
+    @WithMockUser(username = "gamer1", roles = "USER")
+    void accionesDeComunidadVuelvenAlDetalle() throws Exception {
+        mvc.perform(post("/evento/1/media/7/eliminar").with(csrf())).andExpect(redirectedUrl("/evento/1"));
+        verify(apiClient).eliminarMedia(7L);
+        mvc.perform(post("/evento/1/comentarios/3/eliminar").with(csrf())).andExpect(redirectedUrl("/evento/1"));
+        verify(apiClient).eliminarComentario(3L);
+        mvc.perform(post("/evento/1/compartir").with(csrf()).param("mensaje", "Vamos")).andExpect(redirectedUrl("/evento/1"));
+        verify(apiClient).compartir(1L, "Vamos");
+        mvc.perform(post("/evento/1/valorar").with(csrf()).param("estrellas", "4")).andExpect(redirectedUrl("/evento/1"));
+        verify(apiClient).valorar(1L, 4);
+        // Archivo vacio: No se llama a la API y se muestra un error
+        mvc.perform(multipart("/evento/1/media").file(new MockMultipartFile("archivo", "v.png", "image/png", new byte[0])).with(csrf()))
+                .andExpect(redirectedUrl("/evento/1"))
+                .andExpect(org.springframework.test.web.servlet.result.MockMvcResultMatchers.flash()
+                        .attribute("error", "Selecciona una foto o un video"));
+    }
+
+    @Test
+    @WithMockUser(username = "gamer1", roles = "USER")
+    void perfilMuestraLosEventosCompartidos() throws Exception {
+        when(apiClient.perfil()).thenReturn(new com.duoc.gamerzone.web.api.dto.PerfilDto("gamer1", "Camila", "c@test.cl", "USER",
+                "gamer1", "avatar-1.svg", List.of(), true, true, false));
+        when(apiClient.opcionesPerfil()).thenReturn(Map.of("juegos", List.of("Valorant"), "avatares", List.of("avatar-1.svg")));
+        when(apiClient.misCompartidos()).thenReturn(List.of(new com.duoc.gamerzone.web.api.dto.CompartidoDto(
+                1L, "Copa Andina", "gamer1", "Vamos", LocalDateTime.of(2026, 11, 20, 10, 0))));
+        mvc.perform(get("/perfil"))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("Eventos que compartiste")))
+                .andExpect(content().string(containsString("Copa Andina")));
+    }
+
+    @Test
+    void archivoMuyGrandeMuestraMensaje() {
+        var handler = new com.duoc.gamerzone.web.controller.ErroresWebHandler();
+        var res = new org.springframework.mock.web.MockHttpServletResponse();
+        var vista = handler.archivoGrande(res);
+        org.junit.jupiter.api.Assertions.assertEquals(413, res.getStatus());
+        org.junit.jupiter.api.Assertions.assertTrue(String.valueOf(vista.getModel().get("mensaje")).contains("7 MB"));
+    }
+
+
+    @Test
+    void registroValidaYMuestraErroresDeLaApi() throws Exception {
+        mvc.perform(post("/registro").with(csrf()).param("nombre", "Ana").param("username", "ana_test")
+                        .param("email", "ana@test.cl").param("password", "Clave2026").param("confirmarPassword", "Otra2026"))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("Las contraseñas no coinciden")));
+
+        mvc.perform(post("/registro").with(csrf()).param("nombre", "Ana").param("username", "ana_test")
+                        .param("email", "ana@test.cl").param("password", "Clave2026").param("confirmarPassword", "Clave2026"))
+                .andExpect(redirectedUrl("/login"));
+
+        org.mockito.Mockito.doThrow(new ApiException(409, "Datos inválidos", Map.of("username", "Ese usuario ya existe")))
+                .when(apiClient).registrar(anyMap());
+        mvc.perform(post("/registro").with(csrf()).param("nombre", "Ana").param("username", "ana_test")
+                        .param("email", "ana@test.cl").param("password", "Clave2026").param("confirmarPassword", "Clave2026"))
+                .andExpect(content().string(containsString("Ese usuario ya existe")));
+
+        org.mockito.Mockito.doThrow(new ApiException(500, "Error al comunicarse con la API", Map.of()))
+                .when(apiClient).registrar(anyMap());
+        mvc.perform(post("/registro").with(csrf()).param("nombre", "Ana").param("username", "ana_test")
+                        .param("email", "ana@test.cl").param("password", "Clave2026").param("confirmarPassword", "Clave2026"))
+                .andExpect(content().string(containsString("Error al comunicarse con la API")));
+    }
+
+    private void mockPerfil() {
+        when(apiClient.perfil()).thenReturn(new com.duoc.gamerzone.web.api.dto.PerfilDto("gamer1", "Camila", "c@test.cl", "USER",
+                "gamer1", "avatar-1.svg", List.of(), true, true, false));
+        when(apiClient.opcionesPerfil()).thenReturn(Map.of("juegos", List.of("Valorant"), "avatares", List.of("avatar-1.svg")));
+    }
+
+    @Test
+    @WithMockUser(username = "gamer1", roles = "USER")
+    void perfilSeGuardaOMuestraErrores() throws Exception {
+        mockPerfil();
+        mvc.perform(post("/perfil").with(csrf()).param("nombreJugador", "Cami").param("avatar", "avatar-2.svg")
+                        .param("juegos", "Valorant").param("notificarEmail", "true"))
+                .andExpect(redirectedUrl("/perfil"));
+        verify(apiClient).actualizarPerfil(anyMap());
+
+        mvc.perform(post("/perfil").with(csrf()).param("nombreJugador", ""))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("Elige un nombre de jugador")));
+
+        when(apiClient.actualizarPerfil(anyMap())).thenThrow(new ApiException(400, "No se pudo guardar", Map.of()));
+        mvc.perform(post("/perfil").with(csrf()).param("nombreJugador", "Cami"))
+                .andExpect(content().string(containsString("No se pudo guardar")));
+    }
+
+    @Test
+    @WithMockUser(username = "gamer1", roles = "USER")
+    void publicarMuestraErroresDeValidacionYDeLaApi() throws Exception {
+        mvc.perform(post("/publicar").with(csrf()).param("nombre", ""))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("Obligatorio")));
+
+        when(apiClient.crearEvento(anyMap())).thenThrow(
+                new ApiException(400, "Datos inválidos", Map.of("ciudad", "Ciudad no válida", "otro", "Revisa los datos")));
+        mvc.perform(post("/publicar").with(csrf())
+                        .param("nombre", "Copa").param("descripcion", "d").param("videojuego", "V")
+                        .param("categoria", "Torneo").param("modalidad", "PRESENCIAL").param("pais", "Chile")
+                        .param("ciudad", "X").param("fechaHora", "2030-01-01T10:00").param("organizador", "o")
+                        .param("requisitos", "r").param("inscripcion", "i").param("fotos", "copa-lol-1.svg\nspeedrun-1.svg"))
+                .andExpect(content().string(containsString("Ciudad no válida")))
+                .andExpect(content().string(containsString("Revisa los datos")));
+    }
+
+    @Test
+    @WithMockUser(username = "admin", roles = "ADMIN")
+    void adminEliminaEventos() throws Exception {
+        mvc.perform(post("/admin/eventos/1/eliminar").with(csrf())).andExpect(redirectedUrl("/admin"));
+        verify(apiClient).eliminarEvento(1L);
+        mvc.perform(post("/evento/1/eliminar").with(csrf())).andExpect(redirectedUrl("/buscar"));
+    }
+
+    @Test
+    @WithMockUser(username = "gamer1", roles = "USER")
+    void inicioConSesionMuestraCompartidos() throws Exception {
+        when(apiClient.compartidosRecientes(anyInt())).thenReturn(List.of(new com.duoc.gamerzone.web.api.dto.CompartidoDto(
+                1L, "Copa Andina", "gamer2", "Vamos", LocalDateTime.of(2026, 11, 20, 10, 0))));
+        mvc.perform(get("/home"))
+                .andExpect(content().string(containsString("Compartidos por la comunidad")))
+                .andExpect(content().string(containsString("gamer2")));
+    }
+
     @Test
     void paginasIncluyenCabecerasDeSeguridad() throws Exception {
         mvc.perform(get("/home"))

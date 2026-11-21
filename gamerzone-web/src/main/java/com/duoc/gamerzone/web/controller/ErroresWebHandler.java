@@ -34,7 +34,7 @@ public class ErroresWebHandler {
 
     @ExceptionHandler(MaxUploadSizeExceededException.class)
     public ModelAndView archivoGrande(HttpServletResponse res) {
-        return vistaError(res, 413, "El archivo es muy grande. Las fotos pueden pesar hasta 2 MB y los videos hasta 20 MB.");
+        return vistaError(res, 413, "El archivo es muy grande. Las fotos pueden pesar hasta 2 MB y los videos hasta 7 MB.");
     }
 
     private ModelAndView vistaError(HttpServletResponse res, int status, String mensaje) {
