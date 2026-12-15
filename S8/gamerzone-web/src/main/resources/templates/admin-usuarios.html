@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Usuarios')}"><title>Usuarios | GamerZone Eventos</title></head>
+<body>
+<header th:replace="~{fragments :: header}"></header>
+
+<main>
+    <section class="seccion">
+        <a th:href="@{/admin}" class="volver">&larr; Volver a la administración</a>
+        <h1>Usuarios y administradores</h1>
+        <p class="muted">Cambia el rol de un usuario o desactiva su cuenta. Una cuenta desactivada no puede iniciar sesión.
+            No puedes cambiar tu propia cuenta y siempre debe quedar un administrador activo.</p>
+
+        <div class="alerta ok" th:if="${mensaje}" th:text="${mensaje}">Mensaje</div>
+        <div class="alerta error" th:if="${error}" th:text="${error}">Error</div>
+
+        <div class="tabla-wrap card">
+            <table class="tabla">
+                <thead>
+                <tr><th>Usuario</th><th>Nombre</th><th>Correo</th><th>Rol</th><th>Estado</th><th></th></tr>
+                </thead>
+                <tbody>
+                <tr th:each="u : ${usuarios}">
+                    <td th:text="${u.username()}">usuario</td>
+                    <td th:text="${u.nombre()}">nombre</td>
+                    <td th:text="${u.email()}">correo</td>
+                    <td th:text="${u.rol()}">USER</td>
+                    <td th:text="${u.activo()} ? 'Activa' : 'Desactivada'">Activa</td>
+                    <td class="acciones" th:unless="${#authentication.name == u.username()}">
+                        <form th:action="@{/admin/usuarios/{id}/rol(id=${u.id()})}" method="post">
+                            <input type="hidden" name="rol" th:value="${u.admin()} ? 'USER' : 'ADMIN'">
+                            <button type="submit" class="btn btn-sm btn-outline"
+                                    th:text="${u.admin()} ? 'Quitar admin' : 'Hacer admin'">Hacer admin</button>
+                        </form>
+                        <form th:action="@{/admin/usuarios/{id}/activo(id=${u.id()})}" method="post"
+                              th:attr="data-confirmar=${u.activo()} ? '¿Desactivar esta cuenta?' : '¿Activar esta cuenta?'">
+                            <input type="hidden" name="activo" th:value="${!u.activo()}">
+                            <button type="submit" class="btn btn-sm" th:classappend="${u.activo()} ? 'btn-peligro'"
+                                    th:text="${u.activo()} ? 'Desactivar' : 'Activar'">Desactivar</button>
+                        </form>
+                    </td>
+                    <td class="muted" th:if="${#authentication.name == u.username()}">Tu cuenta</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
+
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

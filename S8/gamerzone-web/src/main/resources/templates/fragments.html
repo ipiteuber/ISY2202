@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<head th:fragment="head(titulo)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${titulo} + ' | GamerZone Eventos'">GamerZone Eventos</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <script th:src="@{/js/sitio.js}" defer></script>
+</head>
+
+<body>
+
+<header th:fragment="header" class="topbar">
+    <a class="logo" th:href="@{/home}">Gamer<span>Zone</span></a>
+    <nav class="menu">
+        <a th:href="@{/home}">Inicio</a>
+        <a th:href="@{/buscar}">Buscar eventos</a>
+        <a sec:authorize="isAuthenticated()" th:href="@{/publicar}">Publicar evento</a>
+        <a sec:authorize="isAuthenticated()" th:href="@{/perfil}">Mi perfil</a>
+        <a sec:authorize="hasRole('ADMIN')" th:href="@{/admin}" class="admin-link">Administración</a>
+        <a sec:authorize="!isAuthenticated()" th:href="@{/registro}">Registrarse</a>
+        <a sec:authorize="!isAuthenticated()" th:href="@{/login}" class="btn btn-sm">Iniciar sesión</a>
+        <form sec:authorize="isAuthenticated()" th:action="@{/logout}" method="post" class="logout-form">
+            <span class="usuario">Hola, <strong sec:authentication="name">usuario</strong></span>
+            <button type="submit" class="btn btn-sm btn-outline">Cerrar sesión</button>
+        </form>
+    </nav>
+</header>
+
+<footer th:fragment="footer" class="footer">
+    <p>GamerZone Eventos &middot; Comunidad gamer de Latinoamérica</p>
+    <p class="muted">Proyecto académico ISY2202 &middot; Seguridad y calidad en el desarrollo de software</p>
+</footer>
+
+<img th:fragment="foto(archivo, alt, clase)" th:class="${clase}" th:alt="${alt}" loading="lazy"
+     th:src="@{/img/eventos/{a}(a=${archivo})}">
+
+<article th:fragment="tarjeta(evento)" class="card evento-card">
+    <div class="card-banner" th:classappend="${'cat-' + evento.claseCategoria()}">
+        <img th:if="${evento.portada()}" th:replace="~{fragments :: foto(${evento.portada()}, ${evento.nombre()}, 'card-foto')}">
+        <span class="tag" th:text="${evento.categoria()}">Torneo</span>
+        <span class="tag tag-modalidad" th:text="${evento.online()} ? 'Online' : 'Presencial'">Presencial</span>
+    </div>
+    <div class="card-body">
+        <h3 th:text="${evento.nombre()}">Nombre del evento</h3>
+        <p class="juego" th:text="${evento.videojuego()}">Videojuego</p>
+        <p class="fecha" th:text="${#temporals.format(evento.fechaHora(), 'EEEE d ''de'' MMMM yyyy, HH:mm')}">fecha</p>
+        <p class="lugar" th:text="${evento.ciudad()} + ', ' + ${evento.pais()}">Ciudad</p>
+        <a class="btn btn-sm" th:href="@{/evento/{id}(id=${evento.id()})}">Ver detalle</a>
+    </div>
+</article>
+
+</body>
+</html>

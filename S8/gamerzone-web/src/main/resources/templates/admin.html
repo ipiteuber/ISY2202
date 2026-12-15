@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Administración')}"><title>Administración | GamerZone Eventos</title></head>
+<body>
+<header th:replace="~{fragments :: header}"></header>
+
+<main>
+    <section class="seccion">
+        <h1>Administración de eventos</h1>
+        <p class="muted">Solo los usuarios con rol ADMIN pueden ver esta página. Desde aquí se puede eliminar cualquier evento.</p>
+        <p class="acciones-admin">
+            <a class="btn btn-sm" th:href="@{/publicar}">Publicar evento</a>
+            <a class="btn btn-sm btn-outline" th:href="@{/admin/usuarios}">Usuarios</a>
+            <a class="btn btn-sm btn-outline" th:href="@{/admin/comentarios}">Moderar comentarios</a>
+        </p>
+
+        <div class="alerta ok" th:if="${mensaje}" th:text="${mensaje}">Mensaje</div>
+
+        <div class="tabla-wrap card">
+            <table class="tabla">
+                <thead>
+                <tr><th>Evento</th><th>Videojuego</th><th>Fecha</th><th>Modalidad</th><th></th></tr>
+                </thead>
+                <tbody>
+                <tr th:each="e : ${eventos}">
+                    <td><a th:href="@{/evento/{id}(id=${e.id()})}" th:text="${e.nombre()}">Evento</a></td>
+                    <td th:text="${e.videojuego()}"></td>
+                    <td th:text="${#temporals.format(e.fechaHora(), 'dd/MM/yyyy HH:mm')}"></td>
+                    <td th:text="${e.online()} ? 'Online' : 'Presencial'"></td>
+                    <td>
+                        <form th:action="@{/admin/eventos/{id}/eliminar(id=${e.id()})}" method="post"
+                              data-confirmar="¿Eliminar este evento?">
+                            <button type="submit" class="btn btn-sm btn-peligro">Eliminar</button>
+                        </form>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+</main>
+
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>
