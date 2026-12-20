@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments :: head('Publicar evento')}"><title>Publicar evento | GamerZone Eventos</title></head>
+<body>
+<header th:replace="~{fragments :: header}"></header>
+
+<main>
+    <section class="seccion">
+        <h1>Publicar evento</h1>
+        <p class="muted">El evento queda publicado con tu usuario. Solo tú o un administrador lo pueden eliminar.</p>
+        <form class="card form-admin" th:action="@{/publicar}" th:object="${form}" method="post" novalidate>
+            <div class="alerta error" th:if="${#fields.hasGlobalErrors()}">
+                <p th:each="err : ${#fields.globalErrors()}" th:text="${err}"></p>
+            </div>
+
+            <div class="form-grid">
+                <div>
+                    <label for="nombre">Nombre</label>
+                    <input id="nombre" type="text" th:field="*{nombre}" maxlength="100">
+                    <p class="error-campo" th:errors="*{nombre}"></p>
+                </div>
+                <div>
+                    <label for="videojuego">Videojuego</label>
+                    <input id="videojuego" type="text" th:field="*{videojuego}" maxlength="60">
+                    <p class="error-campo" th:errors="*{videojuego}"></p>
+                </div>
+                <div>
+                    <label for="categoria">Categoría</label>
+                    <input id="categoria" type="text" th:field="*{categoria}" maxlength="30" placeholder="Torneo, Convención...">
+                    <p class="error-campo" th:errors="*{categoria}"></p>
+                </div>
+                <div>
+                    <label for="modalidad">Modalidad</label>
+                    <select id="modalidad" th:field="*{modalidad}">
+                        <option value="PRESENCIAL">Presencial</option>
+                        <option value="ONLINE">Online</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="pais">País</label>
+                    <input id="pais" type="text" th:field="*{pais}" maxlength="50">
+                    <p class="error-campo" th:errors="*{pais}"></p>
+                </div>
+                <div>
+                    <label for="ciudad">Ciudad</label>
+                    <input id="ciudad" type="text" th:field="*{ciudad}" maxlength="60">
+                    <p class="error-campo" th:errors="*{ciudad}"></p>
+                </div>
+                <div>
+                    <label for="direccion">Dirección (presencial)</label>
+                    <input id="direccion" type="text" th:field="*{direccion}" maxlength="150">
+                </div>
+                <div>
+                    <label for="enlaceAcceso">Enlace de acceso (online)</label>
+                    <input id="enlaceAcceso" type="url" th:field="*{enlaceAcceso}" maxlength="255" placeholder="https://...">
+                    <p class="error-campo" th:errors="*{enlaceAcceso}"></p>
+                </div>
+                <div>
+                    <label for="fechaHora">Fecha y hora</label>
+                    <input id="fechaHora" type="datetime-local" th:field="*{fechaHora}">
+                    <p class="error-campo" th:errors="*{fechaHora}"></p>
+                </div>
+                <div>
+                    <label for="organizador">Organizador</label>
+                    <input id="organizador" type="text" th:field="*{organizador}" maxlength="100">
+                    <p class="error-campo" th:errors="*{organizador}"></p>
+                </div>
+                <div>
+                    <label for="cupos">Cupos</label>
+                    <input id="cupos" type="number" th:field="*{cupos}" min="0">
+                    <p class="error-campo" th:errors="*{cupos}"></p>
+                </div>
+            </div>
+
+            <label for="descripcion">Descripción</label>
+            <textarea id="descripcion" th:field="*{descripcion}" rows="3" maxlength="2000"></textarea>
+            <p class="error-campo" th:errors="*{descripcion}"></p>
+
+            <label for="requisitos">Requisitos de participación</label>
+            <textarea id="requisitos" th:field="*{requisitos}" rows="2" maxlength="1000"></textarea>
+            <p class="error-campo" th:errors="*{requisitos}"></p>
+
+            <label for="inscripcion">Información de inscripción</label>
+            <textarea id="inscripcion" th:field="*{inscripcion}" rows="2" maxlength="1000"></textarea>
+            <p class="error-campo" th:errors="*{inscripcion}"></p>
+
+            <label for="fotos">Fotografías</label>
+            <textarea id="fotos" th:field="*{fotos}" rows="2" placeholder="Un nombre de imagen por línea, ej: copa-lol-1.svg"></textarea>
+            <p class="ayuda">Solo se aceptan imágenes que ya están en el sitio (carpeta img/eventos).</p>
+
+            <label class="check-inline" sec:authorize="hasRole('ADMIN')"><input type="checkbox" th:field="*{destacado}"> Marcar como destacado</label>
+
+            <button type="submit" class="btn">Publicar evento</button>
+        </form>
+    </section>
+</main>
+
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

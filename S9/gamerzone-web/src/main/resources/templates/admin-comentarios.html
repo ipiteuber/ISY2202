@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Moderación')}"><title>Moderación | GamerZone Eventos</title></head>
+<body>
+<header th:replace="~{fragments :: header}"></header>
+
+<main>
+    <section class="seccion">
+        <a th:href="@{/admin}" class="volver">&larr; Volver a la administración</a>
+        <h1>Moderación de comentarios</h1>
+        <p class="muted">Los comentarios con lenguaje ofensivo, posible contenido ilegal o enlaces externos quedan en
+            revisión y no se publican hasta que un administrador los apruebe.</p>
+
+        <div class="alerta ok" th:if="${mensaje}" th:text="${mensaje}">Mensaje</div>
+        <div class="alerta error" th:if="${error}" th:text="${error}">Error</div>
+
+        <p class="filtro-estado">
+            <a th:each="e : ${ {'PENDIENTE', 'PUBLICADO', 'RECHAZADO'} }" th:href="@{/admin/comentarios(estado=${e})}"
+               class="btn btn-sm" th:classappend="${e == estado} ? '' : 'btn-outline'" th:text="${e}">PENDIENTE</a>
+        </p>
+
+        <p class="muted" th:if="${#lists.isEmpty(comentarios)}">No hay comentarios en este estado.</p>
+        <ul class="comentarios moderacion">
+            <li th:each="c : ${comentarios}" class="card">
+                <p class="comentario-cabecera">
+                    <strong th:text="${c.autor()}">usuario</strong>
+                    <span class="muted" th:text="'en ' + ${c.evento()}">evento</span>
+                    <span class="muted" th:text="${#temporals.format(c.fecha(), 'dd/MM/yyyy HH:mm')}">fecha</span>
+                </p>
+                <p th:text="${c.texto()}">Texto</p>
+                <p class="muted" th:if="${c.motivo()}" th:text="'Motivo: ' + ${c.motivo()}">Motivo</p>
+                <p class="muted" th:if="${c.moderadoPor()}" th:text="'Revisado por ' + ${c.moderadoPor()}">Revisado</p>
+                <div class="acciones">
+                    <form th:unless="${c.estado() == 'PUBLICADO'}" th:action="@{/admin/comentarios/{id}/aprobar(id=${c.id()})}" method="post">
+                        <button type="submit" class="btn btn-sm">Publicar</button>
+                    </form>
+                    <form th:unless="${c.estado() == 'RECHAZADO'}" th:action="@{/admin/comentarios/{id}/rechazar(id=${c.id()})}" method="post">
+                        <button type="submit" class="btn btn-sm btn-peligro">Rechazar</button>
+                    </form>
+                </div>
+            </li>
+        </ul>
+    </section>
+</main>
+
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments :: head(${evento.nombre()})}"><title>Evento | GamerZone Eventos</title></head>
+<body>
+<header th:replace="~{fragments :: header}"></header>
+
+<main>
+    <section class="seccion detalle">
+        <a th:href="@{/buscar}" class="volver">&larr; Volver a la búsqueda</a>
+
+        <div class="alerta ok" th:if="${mensaje}" th:text="${mensaje}">Mensaje</div>
+        <div class="alerta error" th:if="${error}" th:text="${error}">Error</div>
+        <div class="alerta aviso" th:if="${aviso}" th:text="${aviso}">Aviso</div>
+
+        <div class="detalle-banner" th:classappend="${'cat-' + evento.claseCategoria()}">
+            <span class="tag" th:text="${evento.categoria()}">Categoría</span>
+            <span class="tag tag-modalidad" th:text="${evento.online()} ? 'Online' : 'Presencial'">Modalidad</span>
+            <h1 th:text="${evento.nombre()}">Evento</h1>
+            <p th:text="${evento.videojuego()}">Videojuego</p>
+        </div>
+
+        <div class="autor">
+            <p class="muted">Publicado por <strong th:text="${evento.autor()}">usuario</strong></p>
+            <form th:if="${#authentication.name == evento.autor() or #authorization.expression('hasRole(''ADMIN'')')}"
+                  th:action="@{/evento/{id}/eliminar(id=${evento.id()})}" method="post"
+                  data-confirmar="¿Eliminar este evento?">
+                <button type="submit" class="btn btn-sm btn-peligro">Eliminar evento</button>
+            </form>
+        </div>
+
+        <div class="galeria" th:unless="${#lists.isEmpty(evento.fotos())}">
+            <th:block th:each="foto, it : ${evento.fotos()}">
+                <img th:replace="~{fragments :: foto(${foto}, ${'Fotografía ' + it.count + ' de ' + evento.nombre()}, 'galeria-foto')}">
+            </th:block>
+        </div>
+
+        <div class="detalle-grid">
+            <div class="card">
+                <h2>Descripción</h2>
+                <p th:text="${evento.descripcion()}">Descripción</p>
+
+                <h2>Videojuego</h2>
+                <p th:text="${evento.videojuego()}">Videojuego</p>
+
+                <h2>Fecha y hora</h2>
+                <p class="capitalizar" th:text="${#temporals.format(evento.fechaHora(), 'EEEE d ''de'' MMMM ''de'' yyyy, HH:mm ''hrs.''')}">fecha</p>
+
+                <th:block th:unless="${evento.online()}">
+                    <h2>Ubicación</h2>
+                    <p th:text="${evento.direccion()} + ', ' + ${evento.ciudad()} + ', ' + ${evento.pais()}">Dirección</p>
+                </th:block>
+                <th:block th:if="${evento.online()}">
+                    <h2>Enlace de acceso</h2>
+                    <p><a th:href="${evento.enlaceAcceso()}" th:text="${evento.enlaceAcceso()}"
+                          target="_blank" rel="noopener noreferrer">enlace</a></p>
+                    <p class="muted" th:text="'Organizado desde ' + ${evento.ciudad()} + ', ' + ${evento.pais()}"></p>
+                </th:block>
+            </div>
+
+            <div class="card">
+                <h2>Organizador</h2>
+                <p th:text="${evento.organizador()}">Organizador</p>
+
+                <h2>Requisitos de participación</h2>
+                <p th:text="${evento.requisitos()}">Requisitos</p>
+
+                <h2>Inscripción</h2>
+                <p th:text="${evento.inscripcion()}">Inscripción</p>
+                <p th:if="${evento.cupos()}"><strong>Cupos:</strong> <span th:text="${evento.cupos()}"></span></p>
+
+                <th:block th:unless="${#lists.isEmpty(evento.expositores())}">
+                    <h2>Principales expositores</h2>
+                    <ul>
+                        <li th:each="e : ${evento.expositores()}" th:text="${e}">Expositor</li>
+                    </ul>
+                </th:block>
+            </div>
+
+            <div class="card" th:unless="${evento.online()}">
+                <h2>Servicios disponibles</h2>
+                <ul class="servicios">
+                    <li th:classappend="${evento.estacionamiento()} ? 'si' : 'no'">
+                        Estacionamiento: <strong th:text="${evento.estacionamiento()} ? 'Sí' : 'No'"></strong>
+                    </li>
+                    <li th:classappend="${evento.locomocion()} ? 'si' : 'no'">
+                        Locomoción colectiva: <strong th:text="${evento.locomocion()} ?: 'No informada'"></strong>
+                    </li>
+                    <li th:classappend="${evento.comida()} ? 'si' : 'no'">
+                        Servicio de comidas: <strong th:text="${evento.comida()} ? 'Sí' : 'No'"></strong>
+                    </li>
+                    <li th:classappend="${evento.alojamiento()} ? 'si' : 'no'">
+                        Alojamiento: <strong th:text="${evento.alojamiento()} ? 'Sí' : 'No'"></strong>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section th:replace="~{fragments :: marcas(${presentes}, 'Marcas presentes en este evento')}"></section>
+    <section th:replace="~{fragments :: marcas(${banners}, 'Publicidad')}"></section>
+
+    <section class="seccion comunidad"
+             th:with="puedeEditar=${#authentication.name == evento.autor() or #authorization.expression('hasRole(''ADMIN'')')},
+                      c=${evento.comunidad()}">
+
+        <div class="card">
+            <h2>Fotos y videos</h2>
+            <p class="muted" th:if="${#lists.isEmpty(c.media())}">Este evento todavía no tiene fotos ni videos.</p>
+            <div class="media-grid" th:unless="${#lists.isEmpty(c.media())}">
+                <figure th:each="m : ${c.media()}" class="media-item">
+                    <video th:if="${m.video()}" th:src="@{/media/{id}(id=${m.id()})}" controls preload="metadata"></video>
+                    <img th:unless="${m.video()}" th:src="@{/media/{id}(id=${m.id()})}" alt="Foto del evento" loading="lazy">
+                    <form th:if="${puedeEditar}" th:action="@{/evento/{e}/media/{m}/eliminar(e=${evento.id()},m=${m.id()})}"
+                          method="post" data-confirmar="¿Eliminar este archivo?">
+                        <button type="submit" class="btn btn-sm btn-peligro">Eliminar</button>
+                    </form>
+                </figure>
+            </div>
+            <form th:if="${puedeEditar}" class="subir-media" th:action="@{/evento/{id}/media(id=${evento.id()})}"
+                  method="post" enctype="multipart/form-data">
+                <label for="archivo">Agregar foto o video</label>
+                <input type="file" id="archivo" name="archivo" accept="image/jpeg,image/png,video/mp4,video/webm" required>
+                <p class="ayuda">Fotos JPG o PNG de hasta 2 MB y videos MP4 o WebM de hasta 7 MB. Máximo 10 archivos por evento.</p>
+                <button type="submit" class="btn btn-sm">Subir</button>
+            </form>
+        </div>
+
+        <div class="detalle-grid">
+            <div class="card">
+                <h2>Valoración</h2>
+                <p class="promedio">
+                    <strong th:text="${c.totalValoraciones() > 0} ? ${#numbers.formatDecimal(c.promedio(), 1, 1)} + ' / 5' : 'Sin valoraciones'">4,5 / 5</strong>
+                    <span class="muted" th:if="${c.totalValoraciones() > 0}" th:text="${c.totalValoraciones() == 1} ? '(1 valoración)' : '(' + ${c.totalValoraciones()} + ' valoraciones)'"></span>
+                </p>
+                <form th:action="@{/evento/{id}/valorar(id=${evento.id()})}" method="post" class="valorar">
+                    <fieldset>
+                        <legend th:text="${c.miValoracion()} ? 'Tu valoración: ' + ${c.miValoracion()} + ' estrellas' : 'Valora este evento'">Valora</legend>
+                        <label th:each="n : ${#numbers.sequence(1, 5)}">
+                            <input type="radio" name="estrellas" th:value="${n}" th:checked="${c.miValoracion() == n}" required>
+                            <span th:text="${n} + ' ★'">1</span>
+                        </label>
+                    </fieldset>
+                    <button type="submit" class="btn btn-sm">Guardar valoración</button>
+                </form>
+            </div>
+
+            <div class="card">
+                <h2>Compartir</h2>
+                <p class="muted" th:text="${c.vecesCompartido() == 1} ? 'Compartido 1 vez en GamerZone' : 'Compartido ' + ${c.vecesCompartido()} + ' veces en GamerZone'">Compartido</p>
+                <form th:action="@{/evento/{id}/compartir(id=${evento.id()})}" method="post">
+                    <label for="mensaje">Mensaje para la comunidad (opcional)</label>
+                    <input type="text" id="mensaje" name="mensaje" maxlength="140" placeholder="Ej: Busco equipo para este torneo">
+                    <button type="submit" class="btn btn-sm">Compartir en GamerZone</button>
+                </form>
+                <div class="redes">
+                    <a class="btn btn-sm btn-outline" th:href="${compartir.whatsapp}" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+                    <a class="btn btn-sm btn-outline" th:href="${compartir.x}" target="_blank" rel="noopener noreferrer">X</a>
+                    <a class="btn btn-sm btn-outline" th:href="${compartir.facebook}" target="_blank" rel="noopener noreferrer">Facebook</a>
+                    <button type="button" class="btn btn-sm btn-outline" th:data-copiar="${compartir.url}">Copiar enlace</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2 th:text="'Comentarios (' + ${#lists.size(c.comentarios())} + ')'">Comentarios</h2>
+            <form th:action="@{/evento/{id}/comentarios(id=${evento.id()})}" method="post" class="comentar">
+                <label for="texto">Escribe un comentario</label>
+                <textarea id="texto" name="texto" rows="3" maxlength="500" required></textarea>
+                <button type="submit" class="btn btn-sm">Comentar</button>
+            </form>
+            <p class="muted" th:if="${#lists.isEmpty(c.comentarios())}">Sé el primero en comentar.</p>
+            <ul class="comentarios">
+                <li th:each="com : ${c.comentarios()}">
+                    <p class="comentario-cabecera">
+                        <strong th:text="${com.autor()}">usuario</strong>
+                        <span class="muted" th:text="${#temporals.format(com.fecha(), 'dd/MM/yyyy HH:mm')}">fecha</span>
+                        <span class="tag-estado" th:if="${com.pendiente()}">En revisión</span>
+                        <span class="tag-estado rechazado" th:if="${com.rechazado()}">No publicado</span>
+                    </p>
+                    <p th:text="${com.texto()}">Texto</p>
+                    <form th:if="${#authentication.name == com.autor() or #authorization.expression('hasRole(''ADMIN'')')}"
+                          th:action="@{/evento/{e}/comentarios/{c}/eliminar(e=${evento.id()},c=${com.id()})}"
+                          method="post" data-confirmar="¿Eliminar este comentario?">
+                        <button type="submit" class="btn btn-sm btn-peligro">Eliminar</button>
+                    </form>
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <section th:replace="~{fragments :: marcas(${bannersComunidad}, 'Marcas de la comunidad')}"></section>
+</main>
+
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

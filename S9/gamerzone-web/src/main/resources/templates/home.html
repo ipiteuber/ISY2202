@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments :: head('Inicio')}"><title>Inicio | GamerZone Eventos</title></head>
+<body>
+<header th:replace="~{fragments :: header}"></header>
+
+<main>
+    <section class="hero">
+        <div class="hero-text">
+            <h1>Todos los eventos gamer en un solo lugar</h1>
+            <p>Torneos, convenciones, LAN parties y competencias online. Encuentra tu próximo evento,
+                arma tu equipo y comparte con la comunidad.</p>
+            <div class="hero-actions">
+                <a class="btn" th:href="@{/buscar}">Buscar eventos</a>
+                <a class="btn btn-outline" sec:authorize="!isAuthenticated()" th:href="@{/login}">Iniciar sesión</a>
+                <a class="btn btn-outline" sec:authorize="isAuthenticated()" th:href="@{/perfil}">Editar mi perfil</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="seccion">
+        <h2>Eventos más recientes</h2>
+        <div class="grid">
+            <th:block th:each="evento : ${recientes}"><article th:replace="~{fragments :: tarjeta(${evento})}"></article></th:block>
+        </div>
+        <p class="aviso" sec:authorize="!isAuthenticated()">
+            Para ver el detalle de los eventos necesitas <a th:href="@{/login}">iniciar sesión</a>.
+        </p>
+    </section>
+
+    <section class="seccion" th:if="${compartidos != null and !#lists.isEmpty(compartidos)}">
+        <h2>Compartidos por la comunidad</h2>
+        <ul class="compartidos">
+            <li th:each="s : ${compartidos}" class="card">
+                <p><strong th:text="${s.usuario()}">usuario</strong> compartió
+                    <a th:href="@{/evento/{id}(id=${s.eventoId()})}" th:text="${s.evento()}">evento</a></p>
+                <p class="muted" th:if="${s.mensaje()}" th:text="'“' + ${s.mensaje()} + '”'">mensaje</p>
+            </li>
+        </ul>
+    </section>
+
+    <section class="seccion">
+        <h2>Eventos populares</h2>
+        <div class="grid">
+            <th:block th:each="evento : ${populares}"><article th:replace="~{fragments :: tarjeta(${evento})}"></article></th:block>
+        </div>
+    </section>
+
+    <section th:replace="~{fragments :: marcas(${banners}, 'Marcas que apoyan a la comunidad')}"></section>
+</main>
+
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

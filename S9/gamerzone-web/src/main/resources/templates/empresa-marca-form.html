@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Marca')}"><title>Marca | GamerZone Eventos</title></head>
+<body>
+<header th:replace="~{fragments :: header}"></header>
+
+<main>
+    <section class="seccion">
+        <a th:href="@{/empresa/marcas}" class="volver">&larr; Volver a mis marcas</a>
+        <h1 th:text="${marcaId == null} ? 'Nueva marca' : 'Editar marca'">Nueva marca</h1>
+
+        <form class="card form-admin" method="post" novalidate th:object="${marca}"
+              th:action="${marcaId == null} ? @{/empresa/marcas} : @{/empresa/marcas/{id}(id=${marcaId})}">
+            <div class="alerta error" th:if="${#fields.hasGlobalErrors()}">
+                <p th:each="err : ${#fields.globalErrors()}" th:text="${err}"></p>
+            </div>
+
+            <div class="form-grid">
+                <div>
+                    <label for="marca">Nombre de la marca</label>
+                    <input id="marca" type="text" th:field="*{marca}" maxlength="40">
+                    <p class="error-campo" th:errors="*{marca}"></p>
+                </div>
+                <div>
+                    <label for="color">Color</label>
+                    <input id="color" type="color" th:field="*{color}">
+                    <p class="error-campo" th:errors="*{color}"></p>
+                </div>
+            </div>
+
+            <label for="slogan">Slogan</label>
+            <input id="slogan" type="text" th:field="*{slogan}" maxlength="120">
+            <p class="error-campo" th:errors="*{slogan}"></p>
+
+            <h3>¿Dónde aparece la publicidad?</h3>
+            <div class="checks">
+                <label th:each="s : ${secciones}">
+                    <input type="checkbox" th:field="*{secciones}" th:value="${s.key}">
+                    <span th:text="${s.value}">Inicio</span>
+                </label>
+            </div>
+            <p class="error-campo" th:errors="*{secciones}"></p>
+
+            <h3>Eventos donde estará presente tu marca</h3>
+            <p class="ayuda">Aparece en el detalle del evento como "Marcas presentes en este evento".</p>
+            <div class="checks">
+                <label th:each="e : ${eventos}">
+                    <input type="checkbox" th:field="*{eventos}" th:value="${e.id()}">
+                    <span th:text="${e.nombre()}">Evento</span>
+                </label>
+            </div>
+            <p class="error-campo" th:errors="*{eventos}"></p>
+
+            <button type="submit" class="btn">Guardar</button>
+        </form>
+    </section>
+</main>
+
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

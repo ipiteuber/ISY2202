@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Falsos positivos revisados uno por uno. Cada regla explica por que no es una vulnerabilidad. -->
+<FindBugsFilter>
+    <!-- Spring inyecta ApiClient por constructor; guardarlo es lo esperado. -->
+    <Match>
+        <Bug pattern="EI_EXPOSE_REP2"/>
+        <Or>
+            <Package name="com.duoc.gamerzone.web.controller"/>
+            <Package name="com.duoc.gamerzone.web.security"/>
+        </Or>
+    </Match>
+
+    <!-- El destino es siempre https:// + el dominio configurado en gamerzone.https.dominio.
+         Del request solo se toma la ruta, asi que no se puede redirigir a otro sitio (no hay open redirect). -->
+    <Match>
+        <Bug pattern="UNVALIDATED_REDIRECT"/>
+        <Class name="com.duoc.gamerzone.web.config.HttpsConfig$RedireccionHttps"/>
+    </Match>
+
+    <!-- Informativo: FindSecBugs marca cada endpoint para revisarlo. Todos estan cubiertos por WebSecurityConfig. -->
+    <Match>
+        <Bug pattern="SPRING_ENDPOINT"/>
+    </Match>
+</FindBugsFilter>

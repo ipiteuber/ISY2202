@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Marcas')}"><title>Marcas | GamerZone Eventos</title></head>
+<body>
+<header th:replace="~{fragments :: header}"></header>
+
+<main>
+    <section class="seccion">
+        <a th:href="@{/admin}" class="volver">&larr; Volver a la administración</a>
+        <h1>Marcas y publicidad</h1>
+        <p class="muted">Publicidad de todas las empresas. Si una marca no cumple las reglas del sitio puedes desactivarla
+            y deja de mostrarse en todas las secciones.</p>
+
+        <div class="alerta ok" th:if="${mensaje}" th:text="${mensaje}">Mensaje</div>
+        <div class="alerta error" th:if="${error}" th:text="${error}">Error</div>
+
+        <div class="tabla-wrap card">
+            <table class="tabla">
+                <thead>
+                <tr><th>Marca</th><th>Empresa</th><th>Secciones</th><th>Eventos</th><th>Estado</th><th></th></tr>
+                </thead>
+                <tbody>
+                <tr th:each="m : ${marcas}">
+                    <td><span class="muestra-color" th:data-color="${m.color()}"></span> <strong th:text="${m.marca()}">Marca</strong></td>
+                    <td th:text="${m.empresa()}">Empresa</td>
+                    <td th:text="${#strings.listJoin(m.secciones(), ', ')}">INICIO</td>
+                    <td th:text="${#lists.size(m.eventos())}">0</td>
+                    <td th:text="${m.activo()} ? 'Activa' : 'Desactivada'">Activa</td>
+                    <td>
+                        <form th:action="@{/admin/marcas/{id}/activo(id=${m.id()})}" method="post"
+                              th:attr="data-confirmar=${m.activo()} ? '¿Desactivar esta marca?' : '¿Activar esta marca?'">
+                            <input type="hidden" name="activo" th:value="${!m.activo()}">
+                            <button type="submit" class="btn btn-sm" th:classappend="${m.activo()} ? 'btn-peligro'"
+                                    th:text="${m.activo()} ? 'Desactivar' : 'Activar'">Desactivar</button>
+                        </form>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
+
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>
