@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Falsos positivos revisados uno por uno. Cada regla explica por que no es una vulnerabilidad. -->
+<FindBugsFilter>
+    <!-- La API es stateless: no usa cookies ni sesion, el JWT viaja en el header Authorization.
+         Un sitio externo no puede hacer que el navegador mande ese header solo, por eso CSRF no aplica. -->
+    <Match>
+        <Bug pattern="SPRING_CSRF_PROTECTION_DISABLED"/>
+        <Class name="com.duoc.gamerzone.api.config.SecurityConfig"/>
+    </Match>
+
+    <!-- Spring inyecta los servicios y repositorios por constructor; guardarlos es lo esperado. -->
+    <Match>
+        <Bug pattern="EI_EXPOSE_REP2"/>
+        <Or>
+            <Package name="com.duoc.gamerzone.api.controller"/>
+            <Package name="com.duoc.gamerzone.api.service"/>
+            <Package name="com.duoc.gamerzone.api.security"/>
+            <Package name="com.duoc.gamerzone.api.config"/>
+        </Or>
+    </Match>
+
+    <!-- Relaciones JPA entre entidades (evento, usuario, empresa): Hibernate necesita la misma instancia,
+         copiarlas romperia el mapeo. Las listas y arreglos si se copian. -->
+    <Match>
+        <Bug pattern="EI_EXPOSE_REP,EI_EXPOSE_REP2"/>
+        <Or>
+            <Package name="com.duoc.gamerzone.api.model"/>
+            <Class name="com.duoc.gamerzone.api.security.RefreshTokenService$Emitido"/>
+        </Or>
+    </Match>
+
+    <!-- Informativo: FindSecBugs marca cada endpoint para revisarlo. Todos estan cubiertos por SecurityConfig. -->
+    <Match>
+        <Bug pattern="SPRING_ENDPOINT"/>
+    </Match>
+</FindBugsFilter>
