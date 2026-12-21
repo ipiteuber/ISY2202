@@ -24,7 +24,7 @@ class MarcaFormTest {
         assertThat(Validar.objeto(f)).isEmpty();
         assertThat(f.getSecciones()).containsExactly("INICIO");
         assertThat(f.getColor()).isEqualTo("#7c3aed");
-        assertThat(MarcaForm.SECCIONES).containsKeys("INICIO", "BUSQUEDA", "EVENTO", "COMUNIDAD");
+        assertThat(MarcaForm.OPCIONES_SECCION).containsKeys("INICIO", "BUSQUEDA", "EVENTO", "COMUNIDAD");
     }
 
     @Test
