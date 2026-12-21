@@ -1,0 +1,2089 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZAP_antesS8</title>
+<link
+	href="ZAP-AntesS8-/normalize/normalize.css" rel="stylesheet">
+<link
+	href="ZAP-AntesS8-/themes/original/main.css" rel="stylesheet">
+<link
+	href="ZAP-AntesS8-/themes/original/colors.css" rel="stylesheet">
+</head>
+<body>
+	<header>
+		<h1>ZAP_antesS8</h1>
+		<p>
+			<span>Generated with</span> <a href="https://zaproxy.org"><img
+				src="ZAP-AntesS8-/zap32x32.png" alt="The ZAP logo" class="zap-logo">ZAP</a>
+			<span>on Sun 20 Dec 2026, at 01:06:12</span>
+		</p>
+		<p>ZAP Version: 2.17.0</p>
+		<p>
+			ZAP by <a href="https://checkmarx.com/">Checkmarx</a>
+		</p>
+	</header>
+
+	<main>
+
+		<section id="contents" class="contents">
+			<h2>Contents</h2>
+			<nav>
+				<ol>
+					<li><a
+						href="#about-this-report">About This Report</a>
+						<ol>
+							
+							<li><a
+								href="#report-parameters">Report Parameters</a></li>
+						</ol></li>
+					<data-th-block>
+					<li><a
+						href="#summaries">Summaries</a>
+						<ol>
+							<li><a
+								href="#risk-confidence-counts">Alert Counts by Risk and Confidence</a></li>
+							<li><a
+								href="#site-risk-counts">Alert Counts by Site and Risk</a></li>
+							<li><a
+								href="#alert-type-counts">Alert Counts by Alert Type</a></li>
+							<li><a
+								href="#insights">Insights</a></li>
+						</ol></li>
+					<li><a
+						href="#alerts">Alerts</a>
+						<ol>
+							
+							 
+							
+							
+							
+							
+							<li><a
+								href="#alerts--risk-2-confidence-3"><span>Risk</span>=<span
+									class="risk-level">Medium</span>, <span>Confidence</span>=<span
+									class="confidence-level">High</span> <span>(1)</span></a></li>
+							
+							
+							
+							
+							  
+							
+							
+							
+							
+							<li><a
+								href="#alerts--risk-1-confidence-3"><span>Risk</span>=<span
+									class="risk-level">Low</span>, <span>Confidence</span>=<span
+									class="confidence-level">High</span> <span>(1)</span></a></li>
+							
+							
+							
+							
+							  
+							
+							
+							
+							
+							<li><a
+								href="#alerts--risk-0-confidence-3"><span>Risk</span>=<span
+									class="risk-level">Informational</span>, <span>Confidence</span>=<span
+									class="confidence-level">High</span> <span>(1)</span></a></li>
+							
+							<li><a
+								href="#alerts--risk-0-confidence-2"><span>Risk</span>=<span
+									class="risk-level">Informational</span>, <span>Confidence</span>=<span
+									class="confidence-level">Medium</span> <span>(2)</span></a></li>
+							
+							<li><a
+								href="#alerts--risk-0-confidence-1"><span>Risk</span>=<span
+									class="risk-level">Informational</span>, <span>Confidence</span>=<span
+									class="confidence-level">Low</span> <span>(1)</span></a></li>
+							  
+						</ol></li>
+					<li><a
+						href="#appendix">Appendix</a>
+						<ol>
+							<li><a
+								href="#alert-types">Alert Types</a></li>
+						</ol></li>
+					</data-th-block>
+				</ol>
+			</nav>
+		</section>
+
+		<section
+			id="about-this-report" class="about-this-report">
+			<h2>About This Report</h2>
+
+			
+
+			<section
+				id="report-parameters">
+				<h3>Report Parameters</h3>
+				<div class="report-parameters--container">
+					<h4>Contexts</h4>
+					
+					
+					<p>No contexts were selected, so all contexts were included by default.</p>
+					  
+
+					<h4>Sites</h4>
+					
+					<p>The following sites were included:</p>
+					<ul class="sites-list">
+						<li><span class="site">https://gamerzone.northcentralus.cloudapp.azure.com</span></li>
+					</ul>
+					
+					<p>(If no sites were selected, all sites were included by default.)</p>
+					<p>An included site must also be within one of the included contexts for its data to be included in the report.</p>
+
+					<h4>Risk levels</h4>
+					<p>
+						<span>Included</span>:
+						 
+						<span class="included-risk-codes"><span class="risk-level">High</span>, <span class="risk-level">Medium</span>, <span class="risk-level">Low</span>, <span class="risk-level">Informational</span></span>
+					</p>
+					<p>
+						<span>Excluded</span>:
+						 <span>None</span>
+						
+					</p>
+
+					<h4>Confidence levels</h4>
+					<p>
+						<span>Included</span>:
+						
+						
+						<span class="included-confidence-codes"><span class="confidence-level">User Confirmed</span>, <span class="confidence-level">High</span>, <span class="confidence-level">Medium</span>, <span class="confidence-level">Low</span></span>
+					</p>
+					<p>
+						<span>Excluded</span>:
+						
+						
+						<span class="included-confidence-codes"> <span class="confidence-level">User Confirmed</span>, <span class="confidence-level">High</span>, <span class="confidence-level">Medium</span>, <span class="confidence-level">Low</span>, <span class="confidence-level">False Positive</span></span>
+					</p>
+				</div>
+			</section>
+		</section>
+
+		
+		<section>
+			
+		</section>
+		
+		<section id="summaries" class="summaries">
+			<h2>Summaries</h2>
+
+			<section
+				id="risk-confidence-counts">
+				<h3>Alert Counts by Risk and Confidence</h3>
+				<table class="risk-confidence-counts-table">
+					<caption>
+						<p>This table shows the number of alerts for each level of risk and confidence included in the report.</p>
+						<p>(The percentages in brackets represent the count as a percentage of the total number of alerts included in the report, rounded to one decimal place.)</p>
+					</caption>
+					<colgroup>
+						<col>
+						<col>
+					</colgroup>
+					<colgroup>
+						<col
+							style="width: 14.0%"><col
+							style="width: 14.0%"><col
+							style="width: 14.0%"><col
+							style="width: 14.0%">
+						<col style="width: 14.0%">
+					</colgroup>
+					<thead>
+						<tr>
+							<td colspan="2" rowspan="2"></td>
+							<th scope="colgroup"
+								colspan="5">Confidence</th>
+						</tr>
+						<tr>
+							<th scope="col">User Confirmed</th>
+							<th scope="col">High</th>
+							<th scope="col">Medium</th>
+							<th scope="col">Low</th>
+							<th scope="col">Total</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<th scope="rowgroup"
+								rowspan="5">Risk</th>
+							<th scope="row">High</th>
+							<td><span>0</span><br> <span
+								class="additional-info-percentages">(0.0%)</span></td>
+							<td><span>0</span><br> <span
+								class="additional-info-percentages">(0.0%)</span></td>
+							<td><span>0</span><br> <span
+								class="additional-info-percentages">(0.0%)</span></td>
+							<td><span>0</span><br> <span
+								class="additional-info-percentages">(0.0%)</span></td>
+							<td><span>0</span><br> <span class="additional-info-percentages">(0.0%)</span></td>
+						</tr>
+						<tr>
+							
+							<th scope="row">Medium</th>
+							<td><span>0</span><br> <span
+								class="additional-info-percentages">(0.0%)</span></td>
+							<td><span>1</span><br> <span
+								class="additional-info-percentages">(16.7%)</span></td>
+							<td><span>0</span><br> <span
+								class="additional-info-percentages">(0.0%)</span></td>
+							<td><span>0</span><br> <span
+								class="additional-info-percentages">(0.0%)</span></td>
+							<td><span>1</span><br> <span class="additional-info-percentages">(16.7%)</span></td>
+						</tr>
+						<tr>
+							
+							<th scope="row">Low</th>
+							<td><span>0</span><br> <span
+								class="additional-info-percentages">(0.0%)</span></td>
+							<td><span>1</span><br> <span
+								class="additional-info-percentages">(16.7%)</span></td>
+							<td><span>0</span><br> <span
+								class="additional-info-percentages">(0.0%)</span></td>
+							<td><span>0</span><br> <span
+								class="additional-info-percentages">(0.0%)</span></td>
+							<td><span>1</span><br> <span class="additional-info-percentages">(16.7%)</span></td>
+						</tr>
+						<tr>
+							
+							<th scope="row">Informational</th>
+							<td><span>0</span><br> <span
+								class="additional-info-percentages">(0.0%)</span></td>
+							<td><span>1</span><br> <span
+								class="additional-info-percentages">(16.7%)</span></td>
+							<td><span>2</span><br> <span
+								class="additional-info-percentages">(33.3%)</span></td>
+							<td><span>1</span><br> <span
+								class="additional-info-percentages">(16.7%)</span></td>
+							<td><span>4</span><br> <span class="additional-info-percentages">(66.7%)</span></td>
+						</tr>
+						<tr>
+							<th scope="row">Total</th>
+							<td><span>0</span><br> <span
+								class="additional-info-percentages">(0.0%)</span></td>
+							<td><span>3</span><br> <span
+								class="additional-info-percentages">(50.0%)</span></td>
+							<td><span>2</span><br> <span
+								class="additional-info-percentages">(33.3%)</span></td>
+							<td><span>1</span><br> <span
+								class="additional-info-percentages">(16.7%)</span></td>
+							<td><span>6</span><br> <span
+								class="additional-info-percentages">(100%)</span></td>
+						</tr>
+					</tbody>
+				</table>
+			</section>
+
+			<section
+				id="site-risk-counts">
+				<h3>Alert Counts by Site and Risk</h3>
+				<table class="site-risk-counts-table">
+					<caption>
+						<p>This table shows, for each site for which one or more alerts were raised, the number of alerts raised at each risk level.</p>
+						<p>Alerts with a confidence level of &quot;False Positive&quot; have been excluded from these counts.</p>
+						<p>(The numbers in brackets are the number of alerts raised for the site at or above that risk level.)</p>
+					</caption>
+					<colgroup>
+						<col>
+						<col>
+					</colgroup>
+					<colgroup>
+						<col
+							style="width: 16.25%"><col
+							style="width: 16.25%"><col
+							style="width: 16.25%"><col
+							style="width: 16.25%">
+					</colgroup>
+					<thead>
+						<tr>
+							<td colspan="2" rowspan="2"></td>
+							<th scope="colgroup" colspan="4">Risk</th>
+						</tr>
+						<tr>
+							<th scope="col">
+								<span>High</span><br>  <span
+									class="additional-info-percentages">(= High)</span>  
+							</th>
+							<th scope="col">
+								<span>Medium</span><br>   <span
+									class="additional-info-percentages">(&gt;= Medium)</span> 
+							</th>
+							<th scope="col">
+								<span>Low</span><br>   <span
+									class="additional-info-percentages">(&gt;= Low)</span> 
+							</th>
+							<th scope="col">
+								<span>Informational</span><br>   <span
+									class="additional-info-percentages">(&gt;= Informational)</span> 
+							</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<th scope="rowgroup"
+								rowspan="1">Site</th>
+							<th scope="row">https://gamerzone.northcentralus.cloudapp.azure.com</th>
+							
+							<td><span>0</span><br> <span
+								class="additional-info-percentages">(0)</span></td>
+							<td><span>1</span><br> <span
+								class="additional-info-percentages">(1)</span></td>
+							<td><span>1</span><br> <span
+								class="additional-info-percentages">(2)</span></td>
+							<td><span>4</span><br> <span
+								class="additional-info-percentages">(6)</span></td>
+							
+						</tr>
+					</tbody>
+				</table>
+			</section>
+
+			<section
+				id="alert-type-counts">
+				<h3>Alert Counts by Alert Type</h3>
+				<table class="alert-type-counts-table">
+					<caption>
+						<p>This table shows the number of alerts of each alert type, together with the alert type&#39;s risk level.</p>
+						<p>(The percentages in brackets represent each count as a percentage, rounded to one decimal place, of the total number of alerts included in this report.)</p>
+					</caption>
+					<thead>
+						<tr>
+							<th scope="col">Alert type</th>
+							<th scope="col">Risk</th>
+							<th scope="col">Count</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<th scope="row"><a
+								href="#alert-type-0">Content Security Policy (CSP) Header Not Set</a></th>
+							<td class="risk-level">Medium</td>
+							<td><span>3</span><br> <span
+								class="additional-info-percentages">(50.0%)</span></td>
+						</tr>
+						<tr>
+							<th scope="row"><a
+								href="#alert-type-1">Strict-Transport-Security Header Not Set</a></th>
+							<td class="risk-level">Low</td>
+							<td><span>3</span><br> <span
+								class="additional-info-percentages">(50.0%)</span></td>
+						</tr>
+						<tr>
+							<th scope="row"><a
+								href="#alert-type-2">Authentication Request Identified</a></th>
+							<td class="risk-level">Informational</td>
+							<td><span>2</span><br> <span
+								class="additional-info-percentages">(33.3%)</span></td>
+						</tr>
+						<tr>
+							<th scope="row"><a
+								href="#alert-type-3">Session Management Response Identified</a></th>
+							<td class="risk-level">Informational</td>
+							<td><span>18</span><br> <span
+								class="additional-info-percentages">(300.0%)</span></td>
+						</tr>
+						<tr>
+							<th scope="row"><a
+								href="#alert-type-4">User Agent Fuzzer</a></th>
+							<td class="risk-level">Informational</td>
+							<td><span>5</span><br> <span
+								class="additional-info-percentages">(83.3%)</span></td>
+						</tr>
+						<tr>
+							<th scope="row"><a
+								href="#alert-type-5">User Controllable HTML Element Attribute (Potential XSS)</a></th>
+							<td class="risk-level">Informational</td>
+							<td><span>12</span><br> <span
+								class="additional-info-percentages">(200.0%)</span></td>
+						</tr>
+					</tbody>
+					<tfoot>
+						<tr>
+							<th scope="row">Total</th>
+							<td></td>
+							<td>6</td>
+						</tr>
+					</tfoot>
+				</table>
+			</section>
+			
+			<section
+				id="insights">
+				<h3 class="left-header">Insights</h3>
+				
+				<table class="insights-table">
+						<caption>
+						<p>This table shows information that is likely to be very relevant to you, but which is not related to vulnerabilities, or potentially even related to the application in question.</p>
+					</caption>
+					<thead>
+					<tr>
+						<th scope="col">Level</th>
+						<th scope="col">Reason</th>
+						<th scope="col">Site</th>
+						<th scope="col">Description</th>
+						<th scope="col">Statistic</th>
+					</tr>
+					</thead>
+					<tbody>
+					
+						<tr>
+						<td class="risk-1">
+							<div>Low</div>
+						</td>
+						<td>
+							<div>Warning</div>
+						</td>
+						<td>
+							<div></div>
+						</td>
+						<td>
+							<div>ZAP errors logged - see the zap.log file for details</div>
+						</td>
+						<td align="center">
+							<div>1   </div>
+						</td>
+						</tr>
+					
+						<tr>
+						<td class="risk-1">
+							<div>Low</div>
+						</td>
+						<td>
+							<div>Warning</div>
+						</td>
+						<td>
+							<div></div>
+						</td>
+						<td>
+							<div>ZAP warnings logged - see the zap.log file for details</div>
+						</td>
+						<td align="center">
+							<div>72   </div>
+						</td>
+						</tr>
+					
+						<tr>
+						<td class="risk-1">
+							<div>Low</div>
+						</td>
+						<td>
+							<div>Exceeded High</div>
+						</td>
+						<td>
+							<div>https://gamerzone.northcentralus.cloudapp.azure.com</div>
+						</td>
+						<td>
+							<div>Percentage of slow responses</div>
+						</td>
+						<td align="center">
+							<div>100 %</div>
+						</td>
+						</tr>
+					
+						<tr>
+						<td class="risk-0">
+							<div>Info</div>
+						</td>
+						<td>
+							<div>Informational</div>
+						</td>
+						<td>
+							<div></div>
+						</td>
+						<td>
+							<div>Percentage of network failures</div>
+						</td>
+						<td align="center">
+							<div>1 %</div>
+						</td>
+						</tr>
+					
+						<tr>
+						<td class="risk-0">
+							<div>Info</div>
+						</td>
+						<td>
+							<div>Informational</div>
+						</td>
+						<td>
+							<div>http://gamerzone.northcentralus.cloudapp.azure.com</div>
+						</td>
+						<td>
+							<div>Percentage of responses with status code 3xx</div>
+						</td>
+						<td align="center">
+							<div>100 %</div>
+						</td>
+						</tr>
+					
+						<tr>
+						<td class="risk-0">
+							<div>Info</div>
+						</td>
+						<td>
+							<div>Informational</div>
+						</td>
+						<td>
+							<div>http://gamerzone.northcentralus.cloudapp.azure.com</div>
+						</td>
+						<td>
+							<div>Percentage of slow responses</div>
+						</td>
+						<td align="center">
+							<div>100 %</div>
+						</td>
+						</tr>
+					
+						<tr>
+						<td class="risk-0">
+							<div>Info</div>
+						</td>
+						<td>
+							<div>Informational</div>
+						</td>
+						<td>
+							<div>https://gamerzone.northcentralus.cloudapp.azure.com</div>
+						</td>
+						<td>
+							<div>Percentage of responses with status code 2xx</div>
+						</td>
+						<td align="center">
+							<div>76 %</div>
+						</td>
+						</tr>
+					
+						<tr>
+						<td class="risk-0">
+							<div>Info</div>
+						</td>
+						<td>
+							<div>Informational</div>
+						</td>
+						<td>
+							<div>https://gamerzone.northcentralus.cloudapp.azure.com</div>
+						</td>
+						<td>
+							<div>Percentage of responses with status code 3xx</div>
+						</td>
+						<td align="center">
+							<div>9 %</div>
+						</td>
+						</tr>
+					
+						<tr>
+						<td class="risk-0">
+							<div>Info</div>
+						</td>
+						<td>
+							<div>Exceeded Low</div>
+						</td>
+						<td>
+							<div>https://gamerzone.northcentralus.cloudapp.azure.com</div>
+						</td>
+						<td>
+							<div>Percentage of responses with status code 4xx</div>
+						</td>
+						<td align="center">
+							<div>12 %</div>
+						</td>
+						</tr>
+					
+						<tr>
+						<td class="risk-0">
+							<div>Info</div>
+						</td>
+						<td>
+							<div>Informational</div>
+						</td>
+						<td>
+							<div>https://gamerzone.northcentralus.cloudapp.azure.com</div>
+						</td>
+						<td>
+							<div>Percentage of responses with status code 5xx</div>
+						</td>
+						<td align="center">
+							<div>2 %</div>
+						</td>
+						</tr>
+					
+						<tr>
+						<td class="risk-0">
+							<div>Info</div>
+						</td>
+						<td>
+							<div>Informational</div>
+						</td>
+						<td>
+							<div>https://gamerzone.northcentralus.cloudapp.azure.com</div>
+						</td>
+						<td>
+							<div>Percentage of endpoints with content type application/json</div>
+						</td>
+						<td align="center">
+							<div>10 %</div>
+						</td>
+						</tr>
+					
+						<tr>
+						<td class="risk-0">
+							<div>Info</div>
+						</td>
+						<td>
+							<div>Informational</div>
+						</td>
+						<td>
+							<div>https://gamerzone.northcentralus.cloudapp.azure.com</div>
+						</td>
+						<td>
+							<div>Percentage of endpoints with content type image/svg+xml</div>
+						</td>
+						<td align="center">
+							<div>29 %</div>
+						</td>
+						</tr>
+					
+						<tr>
+						<td class="risk-0">
+							<div>Info</div>
+						</td>
+						<td>
+							<div>Informational</div>
+						</td>
+						<td>
+							<div>https://gamerzone.northcentralus.cloudapp.azure.com</div>
+						</td>
+						<td>
+							<div>Percentage of endpoints with content type text/css</div>
+						</td>
+						<td align="center">
+							<div>2 %</div>
+						</td>
+						</tr>
+					
+						<tr>
+						<td class="risk-0">
+							<div>Info</div>
+						</td>
+						<td>
+							<div>Informational</div>
+						</td>
+						<td>
+							<div>https://gamerzone.northcentralus.cloudapp.azure.com</div>
+						</td>
+						<td>
+							<div>Percentage of endpoints with content type text/html</div>
+						</td>
+						<td align="center">
+							<div>25 %</div>
+						</td>
+						</tr>
+					
+						<tr>
+						<td class="risk-0">
+							<div>Info</div>
+						</td>
+						<td>
+							<div>Informational</div>
+						</td>
+						<td>
+							<div>https://gamerzone.northcentralus.cloudapp.azure.com</div>
+						</td>
+						<td>
+							<div>Percentage of endpoints with content type text/javascript</div>
+						</td>
+						<td align="center">
+							<div>2 %</div>
+						</td>
+						</tr>
+					
+						<tr>
+						<td class="risk-0">
+							<div>Info</div>
+						</td>
+						<td>
+							<div>Informational</div>
+						</td>
+						<td>
+							<div>https://gamerzone.northcentralus.cloudapp.azure.com</div>
+						</td>
+						<td>
+							<div>Percentage of endpoints with method GET</div>
+						</td>
+						<td align="center">
+							<div>93 %</div>
+						</td>
+						</tr>
+					
+						<tr>
+						<td class="risk-0">
+							<div>Info</div>
+						</td>
+						<td>
+							<div>Informational</div>
+						</td>
+						<td>
+							<div>https://gamerzone.northcentralus.cloudapp.azure.com</div>
+						</td>
+						<td>
+							<div>Percentage of endpoints with method POST</div>
+						</td>
+						<td align="center">
+							<div>6 %</div>
+						</td>
+						</tr>
+					
+						<tr>
+						<td class="risk-0">
+							<div>Info</div>
+						</td>
+						<td>
+							<div>Informational</div>
+						</td>
+						<td>
+							<div>https://gamerzone.northcentralus.cloudapp.azure.com</div>
+						</td>
+						<td>
+							<div>Count of total endpoints</div>
+						</td>
+						<td align="center">
+							<div>48   </div>
+						</td>
+						</tr>
+					
+					</tbody>
+				</table>
+			</section>
+		</section>
+
+		<section id="alerts" class="alerts">
+			<h2>Alerts</h2>
+			<ol>
+				
+				 
+				 
+				
+				
+				<li id="alerts--risk-2-confidence-3">
+					<h3>
+						<span>Risk</span>=<span
+							class="risk-level">Medium</span>, <span>Confidence</span>=<span
+							class="confidence-level">High</span> <span>(1)</span>
+					</h3>
+					<ol>
+						
+						<li class="alerts--site-li">
+							<h4>
+								<span class="site">https://gamerzone.northcentralus.cloudapp.azure.com</span> <span>(1)</span>
+							</h4>
+							<ol>
+								
+								<li>
+									<h5>
+										<a
+											href="#alert-type-0">Content Security Policy (CSP) Header Not Set</a> <span>(1)</span>
+									</h5>
+									<ol>
+										<li><details>
+												<summary>
+													<span class="request-method-n-url">GET https://gamerzone.northcentralus.cloudapp.azure.com/robots.txt</span>
+												</summary>
+												
+<table class="alerts-table">
+	<tr>
+		<th scope="row">Alert tags</th>
+		<td>
+			<ul class="alert-tags-list">
+				<li>
+					<span><a href="https://owasp.org/Top10/2021/A05_2021-Security_Misconfiguration/">OWASP_2021_A05</a></span> 
+				</li>
+				<li>
+					 <span>POLICY_QA_STD = </span>
+				</li>
+				<li>
+					 <span>POLICY_PENTEST = </span>
+				</li>
+				<li>
+					<span><a href="https://www.zaproxy.org/docs/desktop/addons/common-library/alerttags/#systemic">SYSTEMIC</a></span> 
+				</li>
+				<li>
+					<span><a href="https://cwe.mitre.org/data/definitions/693.html">CWE-693</a></span> 
+				</li>
+				<li>
+					<span><a href="https://owasp.org/www-project-top-ten/2017/A6_2017-Security_Misconfiguration.html">OWASP_2017_A06</a></span> 
+				</li>
+				<li>
+					<span><a href="https://owasp.org/Top10/2025/A02_2025-Security_Misconfiguration/">OWASP_2025_A02</a></span> 
+				</li>
+			</ul>
+		</td>
+	</tr>
+	<tr>
+		<th scope="row">Alert description</th>
+		<td> 
+<p>Content Security Policy (CSP) is an added layer of security that helps to detect and mitigate certain types of attacks, including Cross Site Scripting (XSS) and data injection attacks. These attacks are used for everything from data theft to site defacement or distribution of malware. CSP provides a set of standard HTTP headers that allow website owners to declare approved sources of content that browsers should be allowed to load on that page — covered types are JavaScript, CSS, HTML frames, fonts, images and embeddable objects such as Java applets, ActiveX, audio and video files.</p>
+ </td>
+	</tr>
+	
+	<tr>
+		<th scope="row">Request</th>
+		<td><details open="open">
+				<summary>Request line and header section (537 bytes)</summary>
+				
+				<pre><code>GET https://gamerzone.northcentralus.cloudapp.azure.com/robots.txt HTTP/1.1
+host: gamerzone.northcentralus.cloudapp.azure.com
+user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36
+pragma: no-cache
+cache-control: no-cache
+Authorization: eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJnYW1lcjEiLCJyb2wiOiJVU0VSIiwiaXNzIjoiZ2FtZXJ6b25lLWFwaSIsImlhdCI6MTc5NDI3NTc3MSwiZXhwIjoxNzk0Mjc5MzcxfQ.iT4Z8d9Ay1khjNwQQ1uym75Ms_KGOq-kTbDcBlDoTUUNKbokn0MJ2baaWfmSRERJj7XttWpTkVZ44Y63bkiK1Q
+
+</code></pre>
+				
+				
+			</details> <details class="request-body" open="open">
+				<summary>Request body (0 bytes)</summary>
+				
+				<pre><code></code></pre>
+				
+				
+			</details></td>
+	</tr>
+	<tr>
+		<th scope="row">Response</th>
+		<td><details open="open">
+				<summary>Status line and header section (135 bytes)</summary>
+				
+				<pre><code>HTTP/1.1 404
+Content-Type: text/html;charset=utf-8
+Content-Language: en
+Content-Length: 431
+Date: Sun, 20 Dec 2026 03:01:32 GMT
+
+</code></pre>
+				
+				
+			</details> <details class="response-body" open="open">
+				<summary>Response body (431 bytes)</summary>
+				
+				<pre><code>&lt;!doctype html&gt;&lt;html lang=&quot;en&quot;&gt;&lt;head&gt;&lt;title&gt;HTTP Status 404 – Not Found&lt;/title&gt;&lt;style type=&quot;text/css&quot;&gt;body {font-family:Tahoma,Arial,sans-serif;} h1, h2, h3, b {color:white;background-color:#525D76;} h1 {font-size:22px;} h2 {font-size:16px;} h3 {font-size:14px;} p {font-size:12px;} a {color:black;} .line {height:1px;background-color:#525D76;border:none;}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;h1&gt;HTTP Status 404 – Not Found&lt;/h1&gt;&lt;/body&gt;&lt;/html&gt;</code></pre>
+				
+				
+			</details></td>
+	</tr>
+	
+	
+	
+	<tr>
+		<th scope="row">Solution</th>
+		<td> 
+<p>Ensure that your web server, application server, load balancer, etc. is configured to set the Content-Security-Policy header.</p>
+ </td>
+	</tr>
+</table>
+
+											</details></li>
+									</ol>
+								</li>
+								
+							</ol>
+						</li>
+						
+					</ol>
+				</li>
+				
+				
+				
+				
+				  
+				 
+				
+				
+				<li id="alerts--risk-1-confidence-3">
+					<h3>
+						<span>Risk</span>=<span
+							class="risk-level">Low</span>, <span>Confidence</span>=<span
+							class="confidence-level">High</span> <span>(1)</span>
+					</h3>
+					<ol>
+						
+						<li class="alerts--site-li">
+							<h4>
+								<span class="site">https://gamerzone.northcentralus.cloudapp.azure.com</span> <span>(1)</span>
+							</h4>
+							<ol>
+								
+								<li>
+									<h5>
+										<a
+											href="#alert-type-1">Strict-Transport-Security Header Not Set</a> <span>(1)</span>
+									</h5>
+									<ol>
+										<li><details>
+												<summary>
+													<span class="request-method-n-url">GET https://gamerzone.northcentralus.cloudapp.azure.com/robots.txt</span>
+												</summary>
+												
+<table class="alerts-table">
+	<tr>
+		<th scope="row">Alert tags</th>
+		<td>
+			<ul class="alert-tags-list">
+				<li>
+					<span><a href="https://owasp.org/Top10/2021/A05_2021-Security_Misconfiguration/">OWASP_2021_A05</a></span> 
+				</li>
+				<li>
+					 <span>POLICY_QA_STD = </span>
+				</li>
+				<li>
+					 <span>POLICY_PENTEST = </span>
+				</li>
+				<li>
+					<span><a href="https://www.zaproxy.org/docs/desktop/addons/common-library/alerttags/#systemic">SYSTEMIC</a></span> 
+				</li>
+				<li>
+					<span><a href="https://cwe.mitre.org/data/definitions/319.html">CWE-319</a></span> 
+				</li>
+				<li>
+					<span><a href="https://owasp.org/www-project-top-ten/2017/A6_2017-Security_Misconfiguration.html">OWASP_2017_A06</a></span> 
+				</li>
+				<li>
+					<span><a href="https://owasp.org/Top10/2025/A02_2025-Security_Misconfiguration/">OWASP_2025_A02</a></span> 
+				</li>
+			</ul>
+		</td>
+	</tr>
+	<tr>
+		<th scope="row">Alert description</th>
+		<td> 
+<p>HTTP Strict Transport Security (HSTS) is a web security policy mechanism whereby a web server declares that complying user agents (such as a web browser) are to interact with it using only secure HTTPS connections (i.e. HTTP layered over TLS/SSL). HSTS is an IETF standards track protocol and is specified in RFC 6797.</p>
+ </td>
+	</tr>
+	
+	<tr>
+		<th scope="row">Request</th>
+		<td><details open="open">
+				<summary>Request line and header section (537 bytes)</summary>
+				
+				<pre><code>GET https://gamerzone.northcentralus.cloudapp.azure.com/robots.txt HTTP/1.1
+host: gamerzone.northcentralus.cloudapp.azure.com
+user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36
+pragma: no-cache
+cache-control: no-cache
+Authorization: eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJnYW1lcjEiLCJyb2wiOiJVU0VSIiwiaXNzIjoiZ2FtZXJ6b25lLWFwaSIsImlhdCI6MTc5NDI3NTc3MSwiZXhwIjoxNzk0Mjc5MzcxfQ.iT4Z8d9Ay1khjNwQQ1uym75Ms_KGOq-kTbDcBlDoTUUNKbokn0MJ2baaWfmSRERJj7XttWpTkVZ44Y63bkiK1Q
+
+</code></pre>
+				
+				
+			</details> <details class="request-body" open="open">
+				<summary>Request body (0 bytes)</summary>
+				
+				<pre><code></code></pre>
+				
+				
+			</details></td>
+	</tr>
+	<tr>
+		<th scope="row">Response</th>
+		<td><details open="open">
+				<summary>Status line and header section (135 bytes)</summary>
+				
+				<pre><code>HTTP/1.1 404
+Content-Type: text/html;charset=utf-8
+Content-Language: en
+Content-Length: 431
+Date: Sun, 20 Dec 2026 03:01:32 GMT
+
+</code></pre>
+				
+				
+			</details> <details class="response-body" open="open">
+				<summary>Response body (431 bytes)</summary>
+				
+				<pre><code>&lt;!doctype html&gt;&lt;html lang=&quot;en&quot;&gt;&lt;head&gt;&lt;title&gt;HTTP Status 404 – Not Found&lt;/title&gt;&lt;style type=&quot;text/css&quot;&gt;body {font-family:Tahoma,Arial,sans-serif;} h1, h2, h3, b {color:white;background-color:#525D76;} h1 {font-size:22px;} h2 {font-size:16px;} h3 {font-size:14px;} p {font-size:12px;} a {color:black;} .line {height:1px;background-color:#525D76;border:none;}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;h1&gt;HTTP Status 404 – Not Found&lt;/h1&gt;&lt;/body&gt;&lt;/html&gt;</code></pre>
+				
+				
+			</details></td>
+	</tr>
+	
+	
+	
+	<tr>
+		<th scope="row">Solution</th>
+		<td> 
+<p>Ensure that your web server, application server, load balancer, etc. is configured to enforce Strict-Transport-Security.</p>
+ </td>
+	</tr>
+</table>
+
+											</details></li>
+									</ol>
+								</li>
+								
+							</ol>
+						</li>
+						
+					</ol>
+				</li>
+				
+				
+				
+				
+				  
+				 
+				
+				
+				<li id="alerts--risk-0-confidence-3">
+					<h3>
+						<span>Risk</span>=<span
+							class="risk-level">Informational</span>, <span>Confidence</span>=<span
+							class="confidence-level">High</span> <span>(1)</span>
+					</h3>
+					<ol>
+						
+						<li class="alerts--site-li">
+							<h4>
+								<span class="site">https://gamerzone.northcentralus.cloudapp.azure.com</span> <span>(1)</span>
+							</h4>
+							<ol>
+								
+								<li>
+									<h5>
+										<a
+											href="#alert-type-2">Authentication Request Identified</a> <span>(1)</span>
+									</h5>
+									<ol>
+										<li><details>
+												<summary>
+													<span class="request-method-n-url">POST https://gamerzone.northcentralus.cloudapp.azure.com/eventos/login</span>
+												</summary>
+												
+<table class="alerts-table">
+	<tr>
+		<th scope="row">Alert tags</th>
+		<td>
+			<ul class="alert-tags-list">
+				
+			</ul>
+		</td>
+	</tr>
+	<tr>
+		<th scope="row">Alert description</th>
+		<td> 
+<p>The given request has been identified as an authentication request. The &#39;Other Info&#39; field contains a set of key=value lines which identify any relevant fields. If the request is in a context which has an Authentication Method set to &quot;Auto-Detect&quot; then this rule will change the authentication to match the request identified.</p>
+ </td>
+	</tr>
+	<tr>
+		<th scope="row">Other info</th>
+		<td> 
+<p>userParam=username</p>
+
+<p>userValue=gamer1</p>
+
+<p>passwordParam=password</p>
+
+<p>referer=https://gamerzone.northcentralus.cloudapp.azure.com/eventos/login</p>
+
+<p>csrfToken=_csrf</p>
+ </td>
+	</tr>
+	<tr>
+		<th scope="row">Request</th>
+		<td><details open="open">
+				<summary>Request line and header section (1006 bytes)</summary>
+				
+				<pre><code>POST https://gamerzone.northcentralus.cloudapp.azure.com/eventos/login HTTP/1.1
+Host: gamerzone.northcentralus.cloudapp.azure.com
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:155.0) Gecko/20100101 Firefox/155.0
+Accept: text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8
+Accept-Language: en-US,en;q=0.9
+Content-Type: application/x-www-form-urlencoded
+Content-Length: 137
+Origin: https://gamerzone.northcentralus.cloudapp.azure.com
+Connection: keep-alive
+Referer: https://gamerzone.northcentralus.cloudapp.azure.com/eventos/login
+Cookie: JSESSIONID=C7C0F4F3F89989856323B27092ABFB4E
+Upgrade-Insecure-Requests: 1
+Sec-Fetch-Dest: document
+Sec-Fetch-Mode: navigate
+Sec-Fetch-Site: same-origin
+Sec-Fetch-User: ?1
+Priority: u=0, i
+Authorization: eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJnYW1lcjEiLCJyb2wiOiJVU0VSIiwiaXNzIjoiZ2FtZXJ6b25lLWFwaSIsImlhdCI6MTc5NDI3NTc3MSwiZXhwIjoxNzk0Mjc5MzcxfQ.iT4Z8d9Ay1khjNwQQ1uym75Ms_KGOq-kTbDcBlDoTUUNKbokn0MJ2baaWfmSRERJj7XttWpTkVZ44Y63bkiK1Q
+
+</code></pre>
+				
+				
+			</details> <details class="request-body" open="open">
+				<summary>Request body (137 bytes)</summary>
+				
+				<pre><code>_csrf=RpVDaFzj9Q884sy2OpG5QkIKlu638BofbiANj6FoxfNsp-5BIPAiDjmCkzoRhvmGCryNdHUyu4yPwCMyDUQ7v5IM9JcKlNgg&amp;username=gamer1&amp;password=Gamer2026</code></pre>
+				
+				
+			</details></td>
+	</tr>
+	<tr>
+		<th scope="row">Response</th>
+		<td><details open="open">
+				<summary>Status line and header section (1008 bytes)</summary>
+				
+				<pre><code>HTTP/1.1 302
+Set-Cookie: JSESSIONID=8E9439E4F919570E685124FD53A15F4C; Path=/eventos; Secure; HttpOnly; SameSite=Lax
+X-Content-Type-Options: nosniff
+X-XSS-Protection: 0
+Cache-Control: no-cache, no-store, max-age=0, must-revalidate
+Pragma: no-cache
+Expires: 0
+Strict-Transport-Security: max-age=31536000 ; includeSubDomains
+X-Frame-Options: DENY
+Content-Security-Policy: default-src &#39;self&#39;; script-src &#39;self&#39;; style-src &#39;self&#39;; img-src &#39;self&#39; data:; font-src &#39;self&#39;; connect-src &#39;self&#39;; object-src &#39;none&#39;; base-uri &#39;self&#39;; form-action &#39;self&#39;; frame-ancestors &#39;none&#39;
+Referrer-Policy: strict-origin-when-cross-origin
+Cross-Origin-Opener-Policy: same-origin
+Cross-Origin-Embedder-Policy: require-corp
+Cross-Origin-Resource-Policy: same-origin
+Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+Location: https://gamerzone.northcentralus.cloudapp.azure.com/eventos/home
+Content-Length: 0
+Date: Sun, 20 Dec 2026 02:58:30 GMT
+Keep-Alive: timeout=60
+Connection: keep-alive
+
+</code></pre>
+				
+				
+			</details> <details class="response-body" open="open">
+				<summary>Response body (0 bytes)</summary>
+				
+				<pre><code></code></pre>
+				
+				
+			</details></td>
+	</tr>
+	<tr>
+		<th scope="row">Parameter</th>
+		<td><pre><code>username</code></pre></td>
+	</tr>
+	
+	<tr>
+		<th scope="row">Evidence</th>
+		<td><pre><code>password</code></pre></td>
+	</tr>
+	<tr>
+		<th scope="row">Solution</th>
+		<td> 
+<p>This is an informational alert rather than a vulnerability and so there is nothing to fix.</p>
+ </td>
+	</tr>
+</table>
+
+											</details></li>
+									</ol>
+								</li>
+								
+							</ol>
+						</li>
+						
+					</ol>
+				</li>
+				
+				<li id="alerts--risk-0-confidence-2">
+					<h3>
+						<span>Risk</span>=<span
+							class="risk-level">Informational</span>, <span>Confidence</span>=<span
+							class="confidence-level">Medium</span> <span>(2)</span>
+					</h3>
+					<ol>
+						
+						<li class="alerts--site-li">
+							<h4>
+								<span class="site">https://gamerzone.northcentralus.cloudapp.azure.com</span> <span>(2)</span>
+							</h4>
+							<ol>
+								
+								<li>
+									<h5>
+										<a
+											href="#alert-type-3">Session Management Response Identified</a> <span>(1)</span>
+									</h5>
+									<ol>
+										<li><details>
+												<summary>
+													<span class="request-method-n-url">GET https://gamerzone.northcentralus.cloudapp.azure.com/eventos/login</span>
+												</summary>
+												
+<table class="alerts-table">
+	<tr>
+		<th scope="row">Alert tags</th>
+		<td>
+			<ul class="alert-tags-list">
+				
+			</ul>
+		</td>
+	</tr>
+	<tr>
+		<th scope="row">Alert description</th>
+		<td> 
+<p>The given response has been identified as containing a session management token. The &#39;Other Info&#39; field contains a set of header tokens that can be used in the Header Based Session Management Method. If the request is in a context which has a Session Management Method set to &quot;Auto-Detect&quot; then this rule will change the session management to use the tokens identified.</p>
+ </td>
+	</tr>
+	<tr>
+		<th scope="row">Other info</th>
+		<td> 
+<p>cookie:JSESSIONID</p>
+ </td>
+	</tr>
+	<tr>
+		<th scope="row">Request</th>
+		<td><details open="open">
+				<summary>Request line and header section (820 bytes)</summary>
+				
+				<pre><code>GET https://gamerzone.northcentralus.cloudapp.azure.com/eventos/login HTTP/1.1
+Host: gamerzone.northcentralus.cloudapp.azure.com
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:155.0) Gecko/20100101 Firefox/155.0
+Accept: text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8
+Accept-Language: en-US,en;q=0.9
+Connection: keep-alive
+Referer: https://gamerzone.northcentralus.cloudapp.azure.com/eventos/home
+Upgrade-Insecure-Requests: 1
+Sec-Fetch-Dest: document
+Sec-Fetch-Mode: navigate
+Sec-Fetch-Site: same-origin
+Sec-Fetch-User: ?1
+Priority: u=0, i
+Authorization: eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJnYW1lcjEiLCJyb2wiOiJVU0VSIiwiaXNzIjoiZ2FtZXJ6b25lLWFwaSIsImlhdCI6MTc5NDI3NTc3MSwiZXhwIjoxNzk0Mjc5MzcxfQ.iT4Z8d9Ay1khjNwQQ1uym75Ms_KGOq-kTbDcBlDoTUUNKbokn0MJ2baaWfmSRERJj7XttWpTkVZ44Y63bkiK1Q
+
+</code></pre>
+				
+				
+			</details> <details class="request-body" open="open">
+				<summary>Request body (0 bytes)</summary>
+				
+				<pre><code></code></pre>
+				
+				
+			</details></td>
+	</tr>
+	<tr>
+		<th scope="row">Response</th>
+		<td><details open="open">
+				<summary>Status line and header section (999 bytes)</summary>
+				
+				<pre><code>HTTP/1.1 200
+Set-Cookie: JSESSIONID=C7C0F4F3F89989856323B27092ABFB4E; Path=/eventos; Secure; HttpOnly; SameSite=Lax
+X-Content-Type-Options: nosniff
+X-XSS-Protection: 0
+Cache-Control: no-cache, no-store, max-age=0, must-revalidate
+Pragma: no-cache
+Expires: 0
+Strict-Transport-Security: max-age=31536000 ; includeSubDomains
+X-Frame-Options: DENY
+Content-Security-Policy: default-src &#39;self&#39;; script-src &#39;self&#39;; style-src &#39;self&#39;; img-src &#39;self&#39; data:; font-src &#39;self&#39;; connect-src &#39;self&#39;; object-src &#39;none&#39;; base-uri &#39;self&#39;; form-action &#39;self&#39;; frame-ancestors &#39;none&#39;
+Referrer-Policy: strict-origin-when-cross-origin
+Cross-Origin-Opener-Policy: same-origin
+Cross-Origin-Embedder-Policy: require-corp
+Cross-Origin-Resource-Policy: same-origin
+Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+Content-Type: text/html;charset=UTF-8
+Content-Language: es-CL
+Date: Sun, 20 Dec 2026 02:58:23 GMT
+Keep-Alive: timeout=60
+Connection: keep-alive
+content-length: 1821
+
+</code></pre>
+				
+				
+			</details> <details class="response-body" open="open">
+				<summary>Response body (1821 bytes)</summary>
+				
+				<pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;es&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+    &lt;title&gt;Iniciar sesión | GamerZone Eventos&lt;/title&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;/eventos/css/style.css&quot;&gt;
+    &lt;script src=&quot;/eventos/js/sitio.js&quot; defer&gt;&lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;header class=&quot;topbar&quot;&gt;
+    &lt;a class=&quot;logo&quot; href=&quot;/eventos/home&quot;&gt;Gamer&lt;span&gt;Zone&lt;/span&gt;&lt;/a&gt;
+    &lt;nav class=&quot;menu&quot;&gt;
+        &lt;a href=&quot;/eventos/home&quot;&gt;Inicio&lt;/a&gt;
+        &lt;a href=&quot;/eventos/buscar&quot;&gt;Buscar eventos&lt;/a&gt;
+        
+        
+        
+        &lt;a href=&quot;/eventos/registro&quot;&gt;Registrarse&lt;/a&gt;
+        &lt;a href=&quot;/eventos/login&quot; class=&quot;btn btn-sm&quot;&gt;Iniciar sesión&lt;/a&gt;
+        
+    &lt;/nav&gt;
+&lt;/header&gt;
+
+&lt;main class=&quot;centrado&quot;&gt;
+    &lt;section class=&quot;card form-card&quot;&gt;
+        &lt;h1&gt;Iniciar sesión&lt;/h1&gt;
+
+        
+        
+        
+        
+        
+        
+        
+
+        &lt;form action=&quot;/eventos/login&quot; method=&quot;post&quot;&gt;&lt;input type=&quot;hidden&quot; name=&quot;_csrf&quot; value=&quot;RpVDaFzj9Q884sy2OpG5QkIKlu638BofbiANj6FoxfNsp-5BIPAiDjmCkzoRhvmGCryNdHUyu4yPwCMyDUQ7v5IM9JcKlNgg&quot;/&gt;
+            &lt;label for=&quot;username&quot;&gt;Usuario&lt;/label&gt;
+            &lt;input type=&quot;text&quot; id=&quot;username&quot; name=&quot;username&quot; autocomplete=&quot;username&quot; required&gt;
+
+            &lt;label for=&quot;password&quot;&gt;Contraseña&lt;/label&gt;
+            &lt;input type=&quot;password&quot; id=&quot;password&quot; name=&quot;password&quot; autocomplete=&quot;current-password&quot; required&gt;
+
+            &lt;button type=&quot;submit&quot; class=&quot;btn btn-block&quot;&gt;Entrar&lt;/button&gt;
+        &lt;/form&gt;
+
+        &lt;p class=&quot;muted&quot;&gt;¿No tienes cuenta? &lt;a href=&quot;/eventos/registro&quot;&gt;Regístrate aquí&lt;/a&gt;&lt;/p&gt;
+    &lt;/section&gt;
+&lt;/main&gt;
+
+&lt;footer class=&quot;footer&quot;&gt;
+    &lt;p&gt;GamerZone Eventos &amp;middot; Comunidad gamer de Latinoamérica&lt;/p&gt;
+    &lt;p class=&quot;muted&quot;&gt;Proyecto académico ISY2202 &amp;middot; Seguridad y calidad en el desarrollo de software&lt;/p&gt;
+&lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+				
+				
+			</details></td>
+	</tr>
+	<tr>
+		<th scope="row">Parameter</th>
+		<td><pre><code>JSESSIONID</code></pre></td>
+	</tr>
+	
+	<tr>
+		<th scope="row">Evidence</th>
+		<td><pre><code>JSESSIONID</code></pre></td>
+	</tr>
+	<tr>
+		<th scope="row">Solution</th>
+		<td> 
+<p>This is an informational alert rather than a vulnerability and so there is nothing to fix.</p>
+ </td>
+	</tr>
+</table>
+
+											</details></li>
+									</ol>
+								</li>
+								
+								<li>
+									<h5>
+										<a
+											href="#alert-type-4">User Agent Fuzzer</a> <span>(1)</span>
+									</h5>
+									<ol>
+										<li><details>
+												<summary>
+													<span class="request-method-n-url">POST https://gamerzone.northcentralus.cloudapp.azure.com/eventos/registro</span>
+												</summary>
+												
+<table class="alerts-table">
+	<tr>
+		<th scope="row">Alert tags</th>
+		<td>
+			<ul class="alert-tags-list">
+				<li>
+					 <span>CUSTOM_PAYLOADS = </span>
+				</li>
+				<li>
+					 <span>POLICY_PENTEST = </span>
+				</li>
+				<li>
+					<span><a href="https://www.zaproxy.org/docs/desktop/addons/common-library/alerttags/#systemic">SYSTEMIC</a></span> 
+				</li>
+			</ul>
+		</td>
+	</tr>
+	<tr>
+		<th scope="row">Alert description</th>
+		<td> 
+<p>Check for differences in response based on fuzzed User Agent (eg. mobile sites, access as a Search Engine Crawler). Compares the response statuscode and the hashcode of the response body with the original response.</p>
+ </td>
+	</tr>
+	
+	<tr>
+		<th scope="row">Request</th>
+		<td><details open="open">
+				<summary>Request line and header section (685 bytes)</summary>
+				
+				<pre><code>POST https://gamerzone.northcentralus.cloudapp.azure.com/eventos/registro HTTP/1.1
+host: gamerzone.northcentralus.cloudapp.azure.com
+user-agent: Mozilla/4.0 (compatible; MSIE 8.0; Windows NT 6.1)
+pragma: no-cache
+cache-control: no-cache
+content-type: application/x-www-form-urlencoded
+referer: https://gamerzone.northcentralus.cloudapp.azure.com/eventos/registro
+content-length: 189
+Authorization: eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJnYW1lcjEiLCJyb2wiOiJVU0VSIiwiaXNzIjoiZ2FtZXJ6b25lLWFwaSIsImlhdCI6MTc5NDI3NTc3MSwiZXhwIjoxNzk0Mjc5MzcxfQ.iT4Z8d9Ay1khjNwQQ1uym75Ms_KGOq-kTbDcBlDoTUUNKbokn0MJ2baaWfmSRERJj7XttWpTkVZ44Y63bkiK1Q
+Cookie: JSESSIONID=1514BB9D51748B1D13EB9764867683B1
+
+</code></pre>
+				
+				
+			</details> <details class="request-body" open="open">
+				<summary>Request body (189 bytes)</summary>
+				
+				<pre><code>_csrf=eUOZsCk3lYQGoos4c-vXLe3F87wLKqlD_8k6hRnx83gBrAwCSnqq1RoBoLwrkbIPQ8bjHN_33t05SZluzPoOsSrFxE9gnz1m&amp;nombre=ZAP&amp;username=ZAP&amp;email=zaproxy%40example.com&amp;password=ZAP&amp;confirmarPassword=ZAP</code></pre>
+				
+				
+			</details></td>
+	</tr>
+	<tr>
+		<th scope="row">Response</th>
+		<td><details open="open">
+				<summary>Status line and header section (847 bytes)</summary>
+				
+				<pre><code>HTTP/1.1 200
+X-Content-Type-Options: nosniff
+X-XSS-Protection: 0
+Cache-Control: no-cache, no-store, max-age=0, must-revalidate
+Pragma: no-cache
+Expires: 0
+Strict-Transport-Security: max-age=31536000 ; includeSubDomains
+X-Frame-Options: DENY
+Content-Security-Policy: default-src &#39;self&#39;; script-src &#39;self&#39;; style-src &#39;self&#39;; img-src &#39;self&#39; data:; font-src &#39;self&#39;; connect-src &#39;self&#39;; object-src &#39;none&#39;; base-uri &#39;self&#39;; form-action &#39;self&#39;; frame-ancestors &#39;none&#39;
+Referrer-Policy: strict-origin-when-cross-origin
+Cross-Origin-Opener-Policy: same-origin
+Cross-Origin-Embedder-Policy: require-corp
+Cross-Origin-Resource-Policy: same-origin
+Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+Content-Type: text/html;charset=UTF-8
+Content-Language: es-CL
+Date: Sun, 20 Dec 2026 03:30:51 GMT
+content-length: 2713
+
+</code></pre>
+				
+				
+			</details> <details class="response-body">
+				<summary>Response body (2713 bytes)</summary>
+				
+				<pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;es&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+    &lt;title&gt;Registro | GamerZone Eventos&lt;/title&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;/eventos/css/style.css&quot;&gt;
+    &lt;script src=&quot;/eventos/js/sitio.js&quot; defer&gt;&lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;header class=&quot;topbar&quot;&gt;
+    &lt;a class=&quot;logo&quot; href=&quot;/eventos/home&quot;&gt;Gamer&lt;span&gt;Zone&lt;/span&gt;&lt;/a&gt;
+    &lt;nav class=&quot;menu&quot;&gt;
+        &lt;a href=&quot;/eventos/home&quot;&gt;Inicio&lt;/a&gt;
+        &lt;a href=&quot;/eventos/buscar&quot;&gt;Buscar eventos&lt;/a&gt;
+        
+        
+        
+        &lt;a href=&quot;/eventos/registro&quot;&gt;Registrarse&lt;/a&gt;
+        &lt;a href=&quot;/eventos/login&quot; class=&quot;btn btn-sm&quot;&gt;Iniciar sesión&lt;/a&gt;
+        
+    &lt;/nav&gt;
+&lt;/header&gt;
+
+&lt;main class=&quot;centrado&quot;&gt;
+    &lt;section class=&quot;card form-card&quot;&gt;
+        &lt;h1&gt;Crea tu cuenta&lt;/h1&gt;
+        &lt;p class=&quot;muted&quot;&gt;Regístrate para ver el detalle de los eventos y armar tu perfil gamer.&lt;/p&gt;
+
+        &lt;form action=&quot;/eventos/registro&quot; method=&quot;post&quot; novalidate&gt;&lt;input type=&quot;hidden&quot; name=&quot;_csrf&quot; value=&quot;cUNWeEpxrW0zTkKnF_uqhXWNyvp5tNOk0hopcZY8hRmdeNUKQnplHXlHmFUefXuQJ9aetEe_55tL1-OJ4SkdRaUIsi78S-Ru&quot;/&gt;
+            
+            &lt;label for=&quot;nombre&quot;&gt;Nombre&lt;/label&gt;
+            &lt;input id=&quot;nombre&quot; type=&quot;text&quot; maxlength=&quot;60&quot; required name=&quot;nombre&quot; value=&quot;ZAP&quot;&gt;
+            
+
+            &lt;label for=&quot;username&quot;&gt;Nombre de usuario&lt;/label&gt;
+            &lt;input id=&quot;username&quot; type=&quot;text&quot; maxlength=&quot;20&quot; required name=&quot;username&quot; value=&quot;ZAP&quot;&gt;
+            &lt;p class=&quot;error-campo&quot;&gt;Usa entre 4 y 20 letras, números o _&lt;/p&gt;
+
+            &lt;label for=&quot;email&quot;&gt;Correo electrónico&lt;/label&gt;
+            &lt;input id=&quot;email&quot; type=&quot;email&quot; required name=&quot;email&quot; value=&quot;zaproxy@example.com&quot;&gt;
+            
+
+            &lt;label for=&quot;password&quot;&gt;Contraseña&lt;/label&gt;
+            &lt;input id=&quot;password&quot; type=&quot;password&quot; autocomplete=&quot;new-password&quot; required name=&quot;password&quot; value=&quot;&quot;&gt;
+            &lt;p class=&quot;ayuda&quot;&gt;Mínimo 8 caracteres, con al menos una letra y un número.&lt;/p&gt;
+            &lt;p class=&quot;error-campo&quot;&gt;La contraseña debe tener al menos 8 caracteres, una letra y un número&lt;/p&gt;
+
+            &lt;label for=&quot;confirmarPassword&quot;&gt;Repite la contraseña&lt;/label&gt;
+            &lt;input id=&quot;confirmarPassword&quot; type=&quot;password&quot; autocomplete=&quot;new-password&quot; required name=&quot;confirmarPassword&quot; value=&quot;&quot;&gt;
+            
+
+            &lt;button type=&quot;submit&quot; class=&quot;btn btn-block&quot;&gt;Registrarme&lt;/button&gt;
+        &lt;/form&gt;
+
+        &lt;p class=&quot;muted&quot;&gt;¿Ya tienes cuenta? &lt;a href=&quot;/eventos/login&quot;&gt;Inicia sesión&lt;/a&gt;&lt;/p&gt;
+    &lt;/section&gt;
+&lt;/main&gt;
+
+&lt;footer class=&quot;footer&quot;&gt;
+    &lt;p&gt;GamerZone Eventos &amp;middot; Comunidad gamer de Latinoamérica&lt;/p&gt;
+    &lt;p class=&quot;muted&quot;&gt;Proyecto académico ISY2202 &amp;middot; Seguridad y calidad en el desarrollo de software&lt;/p&gt;
+&lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+				
+				
+			</details></td>
+	</tr>
+	<tr>
+		<th scope="row">Parameter</th>
+		<td><pre><code>Header User-Agent</code></pre></td>
+	</tr>
+	<tr>
+		<th scope="row">Attack</th>
+		<td><pre><code>Mozilla/4.0 (compatible; MSIE 8.0; Windows NT 6.1)</code></pre></td>
+	</tr>
+	
+	
+</table>
+
+											</details></li>
+									</ol>
+								</li>
+								
+							</ol>
+						</li>
+						
+					</ol>
+				</li>
+				
+				<li id="alerts--risk-0-confidence-1">
+					<h3>
+						<span>Risk</span>=<span
+							class="risk-level">Informational</span>, <span>Confidence</span>=<span
+							class="confidence-level">Low</span> <span>(1)</span>
+					</h3>
+					<ol>
+						
+						<li class="alerts--site-li">
+							<h4>
+								<span class="site">https://gamerzone.northcentralus.cloudapp.azure.com</span> <span>(1)</span>
+							</h4>
+							<ol>
+								
+								<li>
+									<h5>
+										<a
+											href="#alert-type-5">User Controllable HTML Element Attribute (Potential XSS)</a> <span>(1)</span>
+									</h5>
+									<ol>
+										<li><details>
+												<summary>
+													<span class="request-method-n-url">GET https://gamerzone.northcentralus.cloudapp.azure.com/eventos/buscar?nombre=&amp;videojuego=&amp;categoria=LAN+Party&amp;pais=&amp;ciudad=&amp;desde=&amp;modalidad=</span>
+												</summary>
+												
+<table class="alerts-table">
+	<tr>
+		<th scope="row">Alert tags</th>
+		<td>
+			<ul class="alert-tags-list">
+				<li>
+					<span><a href="https://owasp.org/Top10/2025/A05_2025-Injection/">OWASP_2025_A05</a></span> 
+				</li>
+				<li>
+					<span><a href="https://owasp.org/www-project-top-ten/2017/A1_2017-Injection.html">OWASP_2017_A01</a></span> 
+				</li>
+				<li>
+					<span><a href="https://owasp.org/Top10/2021/A03_2021-Injection/">OWASP_2021_A03</a></span> 
+				</li>
+				<li>
+					<span><a href="https://cwe.mitre.org/data/definitions/20.html">CWE-20</a></span> 
+				</li>
+				<li>
+					 <span>POLICY_PENTEST = </span>
+				</li>
+			</ul>
+		</td>
+	</tr>
+	<tr>
+		<th scope="row">Alert description</th>
+		<td> 
+<p>This check looks at user-supplied input in query string parameters and POST data to identify where certain HTML attribute values might be controlled. This provides hot-spot detection for XSS (cross-site scripting) that will require further review by a security analyst to determine exploitability.</p>
+ </td>
+	</tr>
+	<tr>
+		<th scope="row">Other info</th>
+		<td> 
+<p>User-controlled HTML attribute values were found. Try injecting special characters to see if XSS might be possible. The page at the following URL:</p>
+
+<p>https://gamerzone.northcentralus.cloudapp.azure.com/eventos/buscar?nombre=&amp;videojuego=&amp;categoria=LAN+Party&amp;pais=&amp;ciudad=&amp;desde=&amp;modalidad=</p>
+
+<p>appears to include user input in:</p>
+
+<p>a(n) [option] tag [value] attribute</p>
+
+<p>The user input found was:</p>
+
+<p>categoria=LAN Party</p>
+
+<p>The user-controlled value was:</p>
+
+<p>lan party</p>
+ </td>
+	</tr>
+	<tr>
+		<th scope="row">Request</th>
+		<td><details open="open">
+				<summary>Request line and header section (948 bytes)</summary>
+				
+				<pre><code>GET https://gamerzone.northcentralus.cloudapp.azure.com/eventos/buscar?nombre=&amp;videojuego=&amp;categoria=LAN+Party&amp;pais=&amp;ciudad=&amp;desde=&amp;modalidad= HTTP/1.1
+Host: gamerzone.northcentralus.cloudapp.azure.com
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:155.0) Gecko/20100101 Firefox/155.0
+Accept: text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8
+Accept-Language: en-US,en;q=0.9
+Connection: keep-alive
+Referer: https://gamerzone.northcentralus.cloudapp.azure.com/eventos/buscar
+Cookie: JSESSIONID=8E9439E4F919570E685124FD53A15F4C
+Upgrade-Insecure-Requests: 1
+Sec-Fetch-Dest: document
+Sec-Fetch-Mode: navigate
+Sec-Fetch-Site: same-origin
+Sec-Fetch-User: ?1
+Priority: u=0, i
+Authorization: eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJnYW1lcjEiLCJyb2wiOiJVU0VSIiwiaXNzIjoiZ2FtZXJ6b25lLWFwaSIsImlhdCI6MTc5NDI3NTc3MSwiZXhwIjoxNzk0Mjc5MzcxfQ.iT4Z8d9Ay1khjNwQQ1uym75Ms_KGOq-kTbDcBlDoTUUNKbokn0MJ2baaWfmSRERJj7XttWpTkVZ44Y63bkiK1Q
+
+</code></pre>
+				
+				
+			</details> <details class="request-body" open="open">
+				<summary>Request body (0 bytes)</summary>
+				
+				<pre><code></code></pre>
+				
+				
+			</details></td>
+	</tr>
+	<tr>
+		<th scope="row">Response</th>
+		<td><details open="open">
+				<summary>Status line and header section (895 bytes)</summary>
+				
+				<pre><code>HTTP/1.1 200
+X-Content-Type-Options: nosniff
+X-XSS-Protection: 0
+Cache-Control: no-cache, no-store, max-age=0, must-revalidate
+Pragma: no-cache
+Expires: 0
+Strict-Transport-Security: max-age=31536000 ; includeSubDomains
+X-Frame-Options: DENY
+Content-Security-Policy: default-src &#39;self&#39;; script-src &#39;self&#39;; style-src &#39;self&#39;; img-src &#39;self&#39; data:; font-src &#39;self&#39;; connect-src &#39;self&#39;; object-src &#39;none&#39;; base-uri &#39;self&#39;; form-action &#39;self&#39;; frame-ancestors &#39;none&#39;
+Referrer-Policy: strict-origin-when-cross-origin
+Cross-Origin-Opener-Policy: same-origin
+Cross-Origin-Embedder-Policy: require-corp
+Cross-Origin-Resource-Policy: same-origin
+Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+Content-Type: text/html;charset=UTF-8
+Content-Language: es-CL
+Date: Sun, 20 Dec 2026 02:58:49 GMT
+Keep-Alive: timeout=60
+Connection: keep-alive
+content-length: 5837
+
+</code></pre>
+				
+				
+			</details> <details class="response-body">
+				<summary>Response body (5837 bytes)</summary>
+				
+				<pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;es&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+    &lt;title&gt;Buscar eventos | GamerZone Eventos&lt;/title&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;/eventos/css/style.css&quot;&gt;
+    &lt;script src=&quot;/eventos/js/sitio.js&quot; defer&gt;&lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;header class=&quot;topbar&quot;&gt;
+    &lt;a class=&quot;logo&quot; href=&quot;/eventos/home&quot;&gt;Gamer&lt;span&gt;Zone&lt;/span&gt;&lt;/a&gt;
+    &lt;nav class=&quot;menu&quot;&gt;
+        &lt;a href=&quot;/eventos/home&quot;&gt;Inicio&lt;/a&gt;
+        &lt;a href=&quot;/eventos/buscar&quot;&gt;Buscar eventos&lt;/a&gt;
+        &lt;a href=&quot;/eventos/publicar&quot;&gt;Publicar evento&lt;/a&gt;
+        &lt;a href=&quot;/eventos/perfil&quot;&gt;Mi perfil&lt;/a&gt;
+        
+        
+        
+        &lt;form action=&quot;/eventos/logout&quot; method=&quot;post&quot; class=&quot;logout-form&quot;&gt;&lt;input type=&quot;hidden&quot; name=&quot;_csrf&quot; value=&quot;h0fqDcp3-nYZFQjDTEnSQ66YRzu7BRANdf9zlb_ETatzmtKCsHGObqxHm0M0dDuie2Tmc5ehalmIMCYgEccQoIrwep1E_Ou0&quot;/&gt;
+            &lt;span class=&quot;usuario&quot;&gt;Hola, &lt;strong&gt;gamer1&lt;/strong&gt;&lt;/span&gt;
+            &lt;button type=&quot;submit&quot; class=&quot;btn btn-sm btn-outline&quot;&gt;Cerrar sesión&lt;/button&gt;
+        &lt;/form&gt;
+    &lt;/nav&gt;
+&lt;/header&gt;
+
+&lt;main&gt;
+    &lt;section class=&quot;seccion&quot;&gt;
+        &lt;h1&gt;Buscar eventos&lt;/h1&gt;
+        
+
+        &lt;form class=&quot;filtros card&quot; action=&quot;/eventos/buscar&quot; method=&quot;get&quot;&gt;
+            &lt;div class=&quot;filtro-nombre&quot;&gt;
+                &lt;label for=&quot;nombre&quot;&gt;Nombre del evento&lt;/label&gt;
+                &lt;input type=&quot;text&quot; id=&quot;nombre&quot; name=&quot;nombre&quot; maxlength=&quot;100&quot; value=&quot;&quot;
+                       placeholder=&quot;Ej: Copa, LAN, Retro&quot;&gt;
+            &lt;/div&gt;
+            &lt;div&gt;
+                &lt;label for=&quot;videojuego&quot;&gt;Videojuego&lt;/label&gt;
+                &lt;select id=&quot;videojuego&quot; name=&quot;videojuego&quot;&gt;
+                    &lt;option value=&quot;&quot;&gt;Todos&lt;/option&gt;
+                    &lt;option value=&quot;Counter-Strike 2&quot;&gt;Counter-Strike 2&lt;/option&gt;
+                    &lt;option value=&quot;EA Sports FC&quot;&gt;EA Sports FC&lt;/option&gt;
+                    &lt;option value=&quot;Fortnite&quot;&gt;Fortnite&lt;/option&gt;
+                    &lt;option value=&quot;League of Legends&quot;&gt;League of Legends&lt;/option&gt;
+                    &lt;option value=&quot;Minecraft&quot;&gt;Minecraft&lt;/option&gt;
+                    &lt;option value=&quot;Multijuego&quot;&gt;Multijuego&lt;/option&gt;
+                    &lt;option value=&quot;Street Fighter II&quot;&gt;Street Fighter II&lt;/option&gt;
+                    &lt;option value=&quot;Tekken 8&quot;&gt;Tekken 8&lt;/option&gt;
+                    &lt;option value=&quot;Valorant&quot;&gt;Valorant&lt;/option&gt;
+                &lt;/select&gt;
+            &lt;/div&gt;
+            &lt;div&gt;
+                &lt;label for=&quot;categoria&quot;&gt;Tipo o categoría&lt;/label&gt;
+                &lt;select id=&quot;categoria&quot; name=&quot;categoria&quot;&gt;
+                    &lt;option value=&quot;&quot;&gt;Todas&lt;/option&gt;
+                    &lt;option value=&quot;Convención&quot;&gt;Convención&lt;/option&gt;
+                    &lt;option value=&quot;Cosplay&quot;&gt;Cosplay&lt;/option&gt;
+                    &lt;option value=&quot;LAN Party&quot; selected=&quot;selected&quot;&gt;LAN Party&lt;/option&gt;
+                    &lt;option value=&quot;Maratón&quot;&gt;Maratón&lt;/option&gt;
+                    &lt;option value=&quot;Retro&quot;&gt;Retro&lt;/option&gt;
+                    &lt;option value=&quot;Torneo&quot;&gt;Torneo&lt;/option&gt;
+                &lt;/select&gt;
+            &lt;/div&gt;
+            &lt;div&gt;
+                &lt;label for=&quot;pais&quot;&gt;País&lt;/label&gt;
+                &lt;select id=&quot;pais&quot; name=&quot;pais&quot;&gt;
+                    &lt;option value=&quot;&quot;&gt;Todos&lt;/option&gt;
+                    &lt;option value=&quot;Argentina&quot;&gt;Argentina&lt;/option&gt;
+                    &lt;option value=&quot;Chile&quot;&gt;Chile&lt;/option&gt;
+                    &lt;option value=&quot;Perú&quot;&gt;Perú&lt;/option&gt;
+                &lt;/select&gt;
+            &lt;/div&gt;
+            &lt;div&gt;
+                &lt;label for=&quot;ciudad&quot;&gt;Ciudad&lt;/label&gt;
+                &lt;select id=&quot;ciudad&quot; name=&quot;ciudad&quot;&gt;
+                    &lt;option value=&quot;&quot;&gt;Todas&lt;/option&gt;
+                    &lt;option value=&quot;Buenos Aires&quot;&gt;Buenos Aires&lt;/option&gt;
+                    &lt;option value=&quot;Concepción&quot;&gt;Concepción&lt;/option&gt;
+                    &lt;option value=&quot;La Serena&quot;&gt;La Serena&lt;/option&gt;
+                    &lt;option value=&quot;Lima&quot;&gt;Lima&lt;/option&gt;
+                    &lt;option value=&quot;Santiago&quot;&gt;Santiago&lt;/option&gt;
+                    &lt;option value=&quot;Valparaíso&quot;&gt;Valparaíso&lt;/option&gt;
+                    &lt;option value=&quot;Viña del Mar&quot;&gt;Viña del Mar&lt;/option&gt;
+                &lt;/select&gt;
+            &lt;/div&gt;
+            &lt;div&gt;
+                &lt;label for=&quot;desde&quot;&gt;Desde la fecha&lt;/label&gt;
+                &lt;input type=&quot;date&quot; id=&quot;desde&quot; name=&quot;desde&quot; value=&quot;&quot;&gt;
+            &lt;/div&gt;
+            &lt;div&gt;
+                &lt;label for=&quot;modalidad&quot;&gt;Modalidad&lt;/label&gt;
+                &lt;select id=&quot;modalidad&quot; name=&quot;modalidad&quot;&gt;
+                    &lt;option value=&quot;&quot;&gt;Todas&lt;/option&gt;
+                    &lt;option value=&quot;PRESENCIAL&quot;&gt;Presencial&lt;/option&gt;
+                    &lt;option value=&quot;ONLINE&quot;&gt;Online&lt;/option&gt;
+                &lt;/select&gt;
+            &lt;/div&gt;
+            &lt;div class=&quot;filtros-acciones&quot;&gt;
+                &lt;button type=&quot;submit&quot; class=&quot;btn&quot;&gt;Filtrar&lt;/button&gt;
+                &lt;a href=&quot;/eventos/buscar&quot; class=&quot;btn btn-outline&quot;&gt;Limpiar&lt;/a&gt;
+            &lt;/div&gt;
+        &lt;/form&gt;
+
+        &lt;p class=&quot;muted&quot;&gt;1 evento(s) encontrado(s)&lt;/p&gt;
+
+        &lt;div class=&quot;grid&quot;&gt;
+            &lt;article class=&quot;card evento-card&quot;&gt;
+    &lt;div class=&quot;card-banner cat-lan-party&quot;&gt;
+        &lt;img class=&quot;card-foto&quot; alt=&quot;LAN Party Concepción 48h&quot; loading=&quot;lazy&quot;
+     src=&quot;/eventos/img/eventos/lan-concepcion-1.svg&quot;&gt;
+        &lt;span class=&quot;tag&quot;&gt;LAN Party&lt;/span&gt;
+        &lt;span class=&quot;tag tag-modalidad&quot;&gt;Presencial&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;card-body&quot;&gt;
+        &lt;h3&gt;LAN Party Concepción 48h&lt;/h3&gt;
+        &lt;p class=&quot;juego&quot;&gt;Counter-Strike 2&lt;/p&gt;
+        &lt;p class=&quot;fecha&quot;&gt;sábado 5 de diciembre 2026, 21:00&lt;/p&gt;
+        &lt;p class=&quot;lugar&quot;&gt;Concepción, Chile&lt;/p&gt;
+        &lt;a class=&quot;btn btn-sm&quot; href=&quot;/eventos/evento/3&quot;&gt;Ver detalle&lt;/a&gt;
+    &lt;/div&gt;
+&lt;/article&gt;
+        &lt;/div&gt;
+
+        
+        
+    &lt;/section&gt;
+&lt;/main&gt;
+
+&lt;footer class=&quot;footer&quot;&gt;
+    &lt;p&gt;GamerZone Eventos &amp;middot; Comunidad gamer de Latinoamérica&lt;/p&gt;
+    &lt;p class=&quot;muted&quot;&gt;Proyecto académico ISY2202 &amp;middot; Seguridad y calidad en el desarrollo de software&lt;/p&gt;
+&lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+				
+				
+			</details></td>
+	</tr>
+	<tr>
+		<th scope="row">Parameter</th>
+		<td><pre><code>categoria</code></pre></td>
+	</tr>
+	
+	
+	<tr>
+		<th scope="row">Solution</th>
+		<td> 
+<p>Validate all input and sanitize output it before writing to any HTML attributes.</p>
+ </td>
+	</tr>
+</table>
+
+											</details></li>
+									</ol>
+								</li>
+								
+							</ol>
+						</li>
+						
+					</ol>
+				</li>
+				  
+			</ol>
+		</section>
+
+		<section id="appendix" class="appendix">
+			<h2>Appendix</h2>
+
+			<section id="alert-types" class="alert-types">
+				<h3>Alert Types</h3>
+				<p class="alert-types-intro">This section contains additional information on the types of alerts in the report.</p>
+				<ol>
+					<li
+						id="alert-type-0">
+						<h4>Content Security Policy (CSP) Header Not Set</h4>
+						<table class="alert-types-table">
+							<tr>
+								<th scope="row">Source</th>
+								<td>
+									
+									   <span>raised by a passive scanner</span> <span>(<a
+										href="https://www.zaproxy.org/docs/alerts/10038/">Content Security Policy (CSP) Header Not Set</a>)
+									</span>   
+								</td>
+							</tr>
+							<tr>
+								<th scope="row">CWE ID</th>
+								<td><a
+									href="https://cwe.mitre.org/data/definitions/693.html">693</a></td>
+							</tr>
+							<tr>
+								<th scope="row">WASC ID</th>
+								<td>15</td>
+							</tr>
+							<tr>
+								<th scope="row">Reference</th>
+								<td>
+									<ol>
+										<li><a
+											href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP">https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP</a></li>
+										<li><a
+											href="https://cheatsheetseries.owasp.org/cheatsheets/Content_Security_Policy_Cheat_Sheet.html">https://cheatsheetseries.owasp.org/cheatsheets/Content_Security_Policy_Cheat_Sheet.html</a></li>
+										<li><a
+											href="https://www.w3.org/TR/CSP/">https://www.w3.org/TR/CSP/</a></li>
+										<li><a
+											href="https://w3c.github.io/webappsec-csp/">https://w3c.github.io/webappsec-csp/</a></li>
+										<li><a
+											href="https://web.dev/articles/csp">https://web.dev/articles/csp</a></li>
+										<li><a
+											href="https://caniuse.com/#feat=contentsecuritypolicy">https://caniuse.com/#feat=contentsecuritypolicy</a></li>
+										<li><a
+											href="https://content-security-policy.com/">https://content-security-policy.com/</a></li>
+									</ol>
+								</td>
+							</tr>
+						</table>
+					</li>
+					<li
+						id="alert-type-1">
+						<h4>Strict-Transport-Security Header Not Set</h4>
+						<table class="alert-types-table">
+							<tr>
+								<th scope="row">Source</th>
+								<td>
+									
+									   <span>raised by a passive scanner</span> <span>(<a
+										href="https://www.zaproxy.org/docs/alerts/10035/">Strict-Transport-Security Header</a>)
+									</span>   
+								</td>
+							</tr>
+							<tr>
+								<th scope="row">CWE ID</th>
+								<td><a
+									href="https://cwe.mitre.org/data/definitions/319.html">319</a></td>
+							</tr>
+							<tr>
+								<th scope="row">WASC ID</th>
+								<td>15</td>
+							</tr>
+							<tr>
+								<th scope="row">Reference</th>
+								<td>
+									<ol>
+										<li><a
+											href="https://cheatsheetseries.owasp.org/cheatsheets/HTTP_Strict_Transport_Security_Cheat_Sheet.html">https://cheatsheetseries.owasp.org/cheatsheets/HTTP_Strict_Transport_Security_Cheat_Sheet.html</a></li>
+										<li><a
+											href="https://owasp.org/www-community/Security_Headers">https://owasp.org/www-community/Security_Headers</a></li>
+										<li><a
+											href="https://en.wikipedia.org/wiki/HTTP_Strict_Transport_Security">https://en.wikipedia.org/wiki/HTTP_Strict_Transport_Security</a></li>
+										<li><a
+											href="https://caniuse.com/stricttransportsecurity">https://caniuse.com/stricttransportsecurity</a></li>
+										<li><a
+											href="https://datatracker.ietf.org/doc/html/rfc6797">https://datatracker.ietf.org/doc/html/rfc6797</a></li>
+									</ol>
+								</td>
+							</tr>
+						</table>
+					</li>
+					<li
+						id="alert-type-2">
+						<h4>Authentication Request Identified</h4>
+						<table class="alert-types-table">
+							<tr>
+								<th scope="row">Source</th>
+								<td>
+									
+									   <span>raised by a passive scanner</span> <span>(<a
+										href="https://www.zaproxy.org/docs/alerts/10111/">Authentication Request Identified</a>)
+									</span>   
+								</td>
+							</tr>
+							
+							
+							<tr>
+								<th scope="row">Reference</th>
+								<td>
+									<ol>
+										<li><a
+											href="https://www.zaproxy.org/docs/desktop/addons/authentication-helper/auth-req-id/">https://www.zaproxy.org/docs/desktop/addons/authentication-helper/auth-req-id/</a></li>
+									</ol>
+								</td>
+							</tr>
+						</table>
+					</li>
+					<li
+						id="alert-type-3">
+						<h4>Session Management Response Identified</h4>
+						<table class="alert-types-table">
+							<tr>
+								<th scope="row">Source</th>
+								<td>
+									
+									   <span>raised by a passive scanner</span> <span>(<a
+										href="https://www.zaproxy.org/docs/alerts/10112/">Session Management Response Identified</a>)
+									</span>   
+								</td>
+							</tr>
+							
+							
+							<tr>
+								<th scope="row">Reference</th>
+								<td>
+									<ol>
+										<li><a
+											href="https://www.zaproxy.org/docs/desktop/addons/authentication-helper/session-mgmt-id/">https://www.zaproxy.org/docs/desktop/addons/authentication-helper/session-mgmt-id/</a></li>
+									</ol>
+								</td>
+							</tr>
+						</table>
+					</li>
+					<li
+						id="alert-type-4">
+						<h4>User Agent Fuzzer</h4>
+						<table class="alert-types-table">
+							<tr>
+								<th scope="row">Source</th>
+								<td>
+									
+									   <span>raised by an active scanner</span> <span>(<a
+										href="https://www.zaproxy.org/docs/alerts/10104/">User Agent Fuzzer</a>)
+									</span>   
+								</td>
+							</tr>
+							
+							
+							<tr>
+								<th scope="row">Reference</th>
+								<td>
+									<ol>
+										<li><a
+											href="https://owasp.org/www-project-web-security-testing-guide/">https://owasp.org/www-project-web-security-testing-guide/</a></li>
+									</ol>
+								</td>
+							</tr>
+						</table>
+					</li>
+					<li
+						id="alert-type-5">
+						<h4>User Controllable HTML Element Attribute (Potential XSS)</h4>
+						<table class="alert-types-table">
+							<tr>
+								<th scope="row">Source</th>
+								<td>
+									
+									   <span>raised by a passive scanner</span> <span>(<a
+										href="https://www.zaproxy.org/docs/alerts/10031/">User Controllable HTML Element Attribute (Potential XSS)</a>)
+									</span>   
+								</td>
+							</tr>
+							<tr>
+								<th scope="row">CWE ID</th>
+								<td><a
+									href="https://cwe.mitre.org/data/definitions/20.html">20</a></td>
+							</tr>
+							<tr>
+								<th scope="row">WASC ID</th>
+								<td>20</td>
+							</tr>
+							<tr>
+								<th scope="row">Reference</th>
+								<td>
+									<ol>
+										<li><a
+											href="https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html">https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html</a></li>
+									</ol>
+								</td>
+							</tr>
+						</table>
+					</li>
+				</ol>
+			</section>
+		</section>
+		 
+	</main>
+</body>
+</html>
+
+
+
