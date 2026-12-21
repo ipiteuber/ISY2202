@@ -1,5 +1,6 @@
 package com.duoc.gamerzone.api.security;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 import java.time.Clock;
@@ -20,6 +21,7 @@ public class IntentosLogin {
     private final Map<String, Intento> intentos = new ConcurrentHashMap<>();
     private final Clock reloj;
 
+    @Autowired
     public IntentosLogin() {
         this(Clock.systemUTC());
     }
