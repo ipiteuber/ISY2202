@@ -102,7 +102,7 @@ public class EmpresaController {
     private String formulario(Model model, MarcaForm form, Long id) {
         model.addAttribute("marca", form);
         model.addAttribute("marcaId", id);
-        model.addAttribute("secciones", MarcaForm.SECCIONES);
+        model.addAttribute("secciones", MarcaForm.OPCIONES_SECCION);
         model.addAttribute("eventos", apiClient.buscar(Map.of()));
         return FORM;
     }

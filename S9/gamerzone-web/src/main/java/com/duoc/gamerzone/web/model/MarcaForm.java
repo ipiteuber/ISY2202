@@ -16,7 +16,7 @@ import java.util.Map;
 public class MarcaForm {
 
     // Secciones del sitio donde puede aparecer la publicidad, con su nombre visible
-    public static final Map<String, String> SECCIONES = secciones();
+    public static final Map<String, String> OPCIONES_SECCION = crearOpcionesSeccion();
 
     @NotBlank(message = "Ingresa el nombre de la marca")
     @Size(max = 40, message = "Máximo 40 caracteres")
@@ -36,7 +36,7 @@ public class MarcaForm {
     @Size(max = 20, message = "Puedes elegir hasta 20 eventos")
     private List<Long> eventos = new ArrayList<>();
 
-    private static Map<String, String> secciones() {
+    private static Map<String, String> crearOpcionesSeccion() {
         Map<String, String> m = new LinkedHashMap<>();
         m.put("INICIO", "Inicio");
         m.put("BUSQUEDA", "Búsqueda de eventos");
